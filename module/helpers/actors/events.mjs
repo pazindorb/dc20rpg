@@ -282,7 +282,7 @@ async function _runPreTrigger(event, actor) {
   const label = event.label || event.effectName;
   const spendApMessage = `You need to spend 1 AP to trigger "${label}" event as part of that action. Proceed?`;
   const defaultMessage = `Do you want to trigger "${label}" event as a part of that action?`;
-  const message = event.preTrigger === "spendAP" ? spendApMessage : (event.customMessage || defaultMessage) ;
+  const message = event.customMessage || (event.preTrigger === "spendAP" ? spendApMessage : defaultMessage);
   const confirmation = await SimplePopup.confirm(message);
   if (!confirmation) {
     // Disable event until enabled by reenablePreTriggerEvents() method

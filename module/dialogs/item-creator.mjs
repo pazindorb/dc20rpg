@@ -88,8 +88,10 @@ export class ItemCreatorDialog extends DC20Dialog {
       const uuids = CONFIG.DC20RPG.SYSTEM_CONSTANTS.JOURNAL_UUID.weaponStylesJournal;
       context.weaponStyleJournalUuid = uuids[this.blueprint.system.weaponStyle];
       context.secondWeaponStyleJournalUuid = uuids[this.blueprint.system.properties.multiFaceted.weaponStyle.second];
+      context.thirdWeaponStyleJournalUuid = uuids[this.blueprint.system.properties.multiFaceted.weaponStyle.third];
       context.weaponStyleHeader = context.weaponStyles[this.blueprint.system.weaponStyle];
       context.secondWeaponStyleHeader = context.weaponStyles[this.blueprint.system.properties.multiFaceted.weaponStyle.second];
+      context.thirdWeaponStyleHeader = context.weaponStyles[this.blueprint.system.properties.multiFaceted.weaponStyle.third];
     }
     return context;
   }

@@ -111,26 +111,36 @@ async function _migrateItem(item) {
 }
 
 async function _refreshDefaultProperties(item) {
+  if (!["weapon", "equipment", "spellFocus"].includes(item.type)) return;
+
   const systemProperties = CONFIG.DC20RPG.PROPERTIES;
-  const properties = {};
-  Object.entries(item.system.properties).forEach(([key, prop]) => {
-    const systemProperty = systemProperties[key];
-    if (!systemProperty) {
-      properties[key] = new foundry.data.operators.ForcedDeletion();
-      return;
-    }
+  const itemProperties = foundry.utils.deepClone(item.system.properties);
+  if (!itemProperties) return;
+
+  // Refresh current properties
+  const properties = {}; 
+  Object.entries(systemProperties).forEach(([key, systemProperty]) => {
     const property = foundry.utils.deepClone(systemProperty);
-    property.active = prop.active;
-    if (prop.value) property.value = prop.value;
+    
+    property.active = itemProperties[key]?.active;
+    if (itemProperties[key]?.value) property.value = itemProperties[key]?.value;
+
+    if (key === "multiFaceted") {
+      property.selected = itemProperties[key]?.selected;
+      property.weaponStyle = itemProperties[key]?.weaponStyle;
+      property.damageType = itemProperties[key]?.damageType;
+    }
+
     properties[key] = property;
   })
-  await item.update({["system.properties"]: properties});
-}
 
-async function _migrateShield(item) {
-  if (["lshield", "hshield"].includes(item.system.equipmentType)) {
-    await item.update({["system.equipmentType"]: "shield"});
+  // Delete removed properties
+  const toRemove = new Set(Object.keys(itemProperties)).difference(new Set(Object.keys(systemProperties)));
+  for (const removeKey of toRemove) {
+    property[removeKey] = new foundry.data.operators.ForcedDeletion();
   }
+  
+  await item.update({["system.properties"]: properties});
 }
 
 // ======================= EFFECTS ========================

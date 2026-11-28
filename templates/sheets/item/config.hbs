@@ -204,7 +204,7 @@
       {{#each properties as |property key|}}
         {{#if property.display}}
         <div style="position: relative;">
-          <a class="activable-box {{#ifCond key '===' 'multiFaceted'}}disabled{{/ifCond}} {{#if property.active}}active{{/if}}"
+          <a class="activable-box {{#ifCond key '===' 'multiFaceted'}}box-disabled{{/ifCond}} {{#if property.active}}active{{/if}}"
                 data-header="{{property.label}}  ({{property.cost}})" data-uuid="{{property.journalUuid}}"
                 data-key="{{key}}" data-hover="tooltip" data-tooltip-type="journal"
                 {{#ifCond key '===' 'multiFaceted'}} data-tooltip="{{localize "dc20rpg.item.sheet.config.editableOnlyOnCreator"}}" {{/ifCond}}
@@ -258,13 +258,6 @@
     <div class="form-group short-form">
       <label>{{localize "dc20rpg.item.sheet.config.longRangedSF"}}</label>
       <input type="text" name="system.properties.longRangedSF.value" value="{{system.properties.longRangedSF.value}}" data-dtype="Number" placeholder="-">
-    </div>
-    {{/if}}
-
-    {{#if system.properties.multiFaceted.active}}
-    <div class="form-group short-form">
-      <label>{{localize "dc20rpg.item.sheet.config.multiFaceted"}}</label>
-      <input type="text" name="system.properties.multiFaceted.value" value="{{system.properties.multiFaceted.value}}" data-dtype="Number" placeholder="-">
     </div>
     {{/if}}
 

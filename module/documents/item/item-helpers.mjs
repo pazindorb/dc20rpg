@@ -580,8 +580,13 @@ async function _swapMultiFaceted(item) {
     return;
   }
 
-  if (multiFaceted.selected === "first") multiFaceted.selected = "second";
-  else multiFaceted.selected = "first";
+  const hasThird = multiFaceted.value >= 2;
+  const isFirst = multiFaceted.selected === "first";
+  const isSecond = multiFaceted.selected === "second";
+
+  if (isFirst)                    multiFaceted.selected = "second";
+  else if (isSecond && hasThird)  multiFaceted.selected = "third";
+  else                            multiFaceted.selected = "first";
   const selected = multiFaceted.selected;
 
   multiFaceted.labelKey = multiFaceted.weaponStyle[selected];
@@ -672,6 +677,7 @@ function _enhanceWeaponStyle(item) {
   if (multiFaceted.active) {
     weaponStyle.push(multiFaceted.weaponStyle.first);
     weaponStyle.push(multiFaceted.weaponStyle.second);
+    weaponStyle.push(multiFaceted.weaponStyle.third);
   }
   item.weaponStyle = weaponStyle;
 }

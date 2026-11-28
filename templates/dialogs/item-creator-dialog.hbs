@@ -50,6 +50,25 @@
       </select>
     </div>
   </div>
+
+  {{#ifCond properties.multiFaceted.value '>=' 2}}
+  <div class="form-group">
+    <label>{{localize 'dc20rpg.dialog.itemCreator.thirdWeaponStyle'}}</label>
+    <div class="form-fields">
+      <select data-cType="string" data-path="blueprint.system.properties.multiFaceted.weaponStyle.third"  data-hover="tooltip" data-tooltip-type="journal" data-header="{{thirdWeaponStyleHeader}}" data-uuid="{{thirdWeaponStyleJournalUuid}}">
+        {{selectOptions weaponStyles selected=blueprint.system.properties.multiFaceted.weaponStyle.third blank=""}}
+      </select>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>{{localize 'dc20rpg.dialog.itemCreator.thirdDamageType'}}</label>
+    <div class="form-fields">
+      <select data-cType="string" data-path="blueprint.system.properties.multiFaceted.damageType.third">
+        {{selectOptions damageTypes selected=blueprint.system.properties.multiFaceted.damageType.third blank=""}}
+      </select>
+    </div>
+  </div>
+  {{/ifCond}}
   {{/if}}
 
   {{#if properties.guardA.active}}

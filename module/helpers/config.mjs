@@ -1023,7 +1023,7 @@ DC20RPG.PROPERTIES = {
     label: "dc20rpg.properties.ammo",
     type: ["weapon"],
     subtype: ["ranged"],
-    cost: 0,
+    cost: 1,
     ammoId: "",
     journalUuid: "Compendium.dc20rpg.rules.JournalEntry.51wyjg5pkl8Vmh8e.JournalEntryPage.IpmJVCqJnQzf0PEh"
   },
@@ -1088,11 +1088,13 @@ DC20RPG.PROPERTIES = {
     selected: "first",
     weaponStyle: {
       first: "",
-      second: ""
+      second: "",
+      third: ""
     },
     damageType: {
       first: "",
-      second: ""
+      second: "",
+      third: ""
     },
     labelKey: "",
     journalUuid: "Compendium.dc20rpg.rules.JournalEntry.51wyjg5pkl8Vmh8e.JournalEntryPage.d5boT5j6ZPsWscm6"
@@ -1131,7 +1133,7 @@ DC20RPG.PROPERTIES = {
   silent: {
     label: "dc20rpg.properties.silent",
     type: ["weapon"],
-    subtype: ["ranged"],
+    subtype: ["melee", "ranged"],
     cost: 1,
     journalUuid: "Compendium.dc20rpg.rules.JournalEntry.51wyjg5pkl8Vmh8e.JournalEntryPage.AX0JXkpLErDw9ONa"
   },
@@ -1234,7 +1236,7 @@ DC20RPG.PROPERTIES = {
   tempered: {
     label: "dc20rpg.properties.tempered",
     type: ["equipment"],
-    subtype: ["light", "heavy"],
+    subtype: ["heavy"],
     cost: 3,
     journalUuid: "Compendium.dc20rpg.rules.JournalEntry.qLqSJ8hpW0yvogRt.JournalEntryPage.LR1XjGbhGGaJamtB",
     applyProperty: (actor) => {

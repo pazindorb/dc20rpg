@@ -5421,9 +5421,12 @@
   box-shadow: 0 0 4px 2px var(--color-warm-2) inset;
   text-shadow: none;
 }
-.dc20rpg.item-v13 .item-sheet-section .activable-box.disabled {
+.dc20rpg.item-v13 .item-sheet-section .activable-box.box-disabled {
   -webkit-filter: opacity(0.8);
   filter: opacity(0.8);
+  cursor: default;
+  -webkit-box-shadow: none;
+  box-shadow: none;
 }
 .dc20rpg.item-v13 .item-sheet-section .activable-box.active {
   background-color: var(--activable-on);
