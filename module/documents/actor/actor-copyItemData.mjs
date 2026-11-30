@@ -5,15 +5,17 @@ import { toggleCheck } from "../../helpers/utils.mjs";
  * Copies some data from actor's items to make it easier to access it later.
  */
 export function prepareDataFromItems(actor) {
+	const features = [];
 	const equipment = [];
 	const customResources = []; 
 	const targetModifiers = [];
 	const actorEnhancements = foundry.utils.deepClone(actor.system.enhancements);
 	const copyableEnhancements = [];
 	const properties = [];
-	let staminaFeature = false;
 
 	actor.items.forEach(item => {
+		if (item.type === "feature") features.push(item);
+
 		if (item.type === 'equipment' && item.equipped) equipment.push(item);
 
 		// Properties
@@ -26,9 +28,6 @@ export function prepareDataFromItems(actor) {
 
 		// Custom Resources
 		if (item.system.isResource) customResources.push(item);
-
-		// Mark Stamina Feature
-		if (item.system.staminaFeature) staminaFeature = true;
 
 		// Target Modifiers
 		const tm = item.system.targetModifiers;
@@ -55,8 +54,8 @@ export function prepareDataFromItems(actor) {
 	_properties(properties, actor);
 	_customResources(customResources, actor);
 	_targetModifiers(targetModifiers, actor);
+	_multiclassInfo(features, actor);
 	actor.copyableEnhancements = copyableEnhancements;
-	actor.system.details.staminaFeature = staminaFeature;
 }
 
 export function prepareUniqueItemData(actor) {
@@ -274,6 +273,31 @@ function _targetModifiers(items, actor) {
 			}
 		}
 	}
+}
+
+function _multiclassInfo(features, actor) {
+	if (!actor.class) return;
+
+	const multiclassInfo = {
+		class: {},
+		subclass: {}
+	};
+	for (const feature of features) {
+		const source = feature.system.featureSourceItem;
+		const type = feature.system.featureType;
+		const category = feature.system.featureCategory || "basic";
+		if (!source || !type) continue;
+		if (!multiclassInfo[type]) continue;
+
+		if (!multiclassInfo[type][source]) multiclassInfo[type][source] = [];
+		multiclassInfo[type][source].push({
+			source: source,
+			type: type,
+			category: category,
+			item: feature,
+		});
+	}
+	actor.multiclassInfo = multiclassInfo;
 }
 
 function _combatMatery(actor) {

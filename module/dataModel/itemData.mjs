@@ -268,9 +268,9 @@ export class DC20FeatureData extends DC20UsableItemData {
     return this.mergeSchema(super.defineSchema(), {
       featureType: new f.StringField({required: true, initial: ""}),
       featureOrigin: new f.StringField({required: true, initial: ""}),
+      featureCategory: new f.StringField({required: true, initial: ""}),
       featureSourceItem: new f.StringField({required: true, initial: ""}),
-      staminaFeature: new f.BooleanField({required: true, initial: false}),
-      flavorFeature: new f.BooleanField({required: true, initial: false}),
+      flavorFeature: new f.BooleanField({required: true, initial: false}), // TODO: Remove as part of 0.12.0
       requirements: new f.SchemaField({
         level: new f.NumberField({ required: true, nullable: true, integer: true, initial: 1 }),
         items: new f.StringField({required: true, initial: ""}),
@@ -469,7 +469,6 @@ export class DC20ClassData extends DC20UniqueItemData {
       bannerImg: new f.StringField({required: true, initial: ""}),
       martial: new f.BooleanField({required: true, initial: false}),
       spellcaster: new f.BooleanField({required: true, initial: false}),
-      multiclass: new f.ObjectField({required: true}),
       hasSpellList: new f.BooleanField({required: true, initial: false}),
       filters: new f.SchemaField({
         spellSource: new f.SchemaField({

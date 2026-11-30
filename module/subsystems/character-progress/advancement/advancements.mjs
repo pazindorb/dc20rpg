@@ -176,7 +176,6 @@ async function _removeAdvancementsFrom(actor, level, item, itemDeleted) {
 	for (const [key, advancement] of entries) {
 		if (advancement.providesSpellList) await clearSpellList(item, advancement);
 		await removeItemsFromActor(actor, advancement.items);
-		await removeMulticlassInfoFromActor(actor, key);
 		if (!itemDeleted) {
 			// We dont need to mark advancement if parent was removed.
 			await _markAdvancementAsNotApplied(advancement, key, actor, item._id);
@@ -212,14 +211,28 @@ async function _markAdvancementAsNotApplied(advancement, key, actor, id) {
 	}
 }
 
-export async function removeMulticlassInfoFromActor(actor, key) {
-	const clazz = actor.class;
-	if (!clazz) return;
+export function shouldAddFlavorFeature(actor) {
+	if (!actor.class) return false;
 
-	const multiclassTalents = clazz.system.multiclass;
-	if (multiclassTalents[key]) await clazz.update({[`system.multiclass.${key}`]: new foundry.data.operators.ForcedDeletion()})
+	const multiclassInfo = actor.multiclassInfo;
+
+	for (const info of Object.values(multiclassInfo.class)) {
+		const hasFlavor = info.find(f => f.category === "flavor");
+		if (hasFlavor) continue;
+
+		// Once you gain 2 Class Features from the same Class, you automatically gain that Class’s Flavor Feature.
+		if (info.length >= 2) return info[0].source;
+	}
+	for (const info of Object.values(multiclassInfo.subclass)) {
+		const hasFlavor = info.find(f => f.category === "flavor");
+		if (hasFlavor) continue;
+
+		// You gain Flavor Feature from a Subclass once you get it's 1st Feature
+		if (info.length >= 1) return info[0].source;
+	}
+
+	return false;
 }
-
 
 export async function registerUniqueSystemItems() {
 	CONFIG.DC20RPG.UNIQUE_ITEM_UUIDS = {

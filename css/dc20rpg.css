@@ -6579,41 +6579,22 @@
   font-family: "Signika", sans-serif;
 }
 .dc20rpg.actor-v13 .actor-sheet-section .item-table .item-row .item-name-wrapper .action-button-wrapper {
-  background-color: var(--secondary-dark);
-  border-radius: 3px 3px 0 0;
-  border: 1px solid var(--primary-color);
-  border-bottom: 2px solid var(--primary-color);
-  padding: 2px 5px 0 5px;
-  margin: 0 8px;
+  margin: 0 6px;
   color: #ffffff;
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  -webkit-transform: scaleY(0);
-  -ms-transform: scaleY(0);
-  transform: scaleY(0);
-  -webkit-transform-origin: bottom;
-  -ms-transform-origin: bottom;
-  transform-origin: bottom;
-  -webkit-transition: -webkit-transform 250ms ease-out;
-  transition: -webkit-transform 250ms ease-out;
-  transition: transform 250ms ease-out;
-  transition: transform 250ms ease-out, -webkit-transform 250ms ease-out;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
+  text-shadow: -1px 0 #000000, 0 1px #000000, 1px 0 #000000, 0 -1px #000000;
+  display: none;
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
   -webkit-box-pack: start;
   -ms-flex-pack: start;
   justify-content: start;
-  height: 22px;
+  height: 0px;
+  top: -20px;
 }
 .dc20rpg.actor-v13 .actor-sheet-section .item-table .item-row .item-name-wrapper .action-button-wrapper a {
-  font-size: 12px;
-  margin: 0 2px;
+  font-size: 16px;
+  margin: 0 1px;
 }
 .dc20rpg.actor-v13 .actor-sheet-section .item-table .item-row .item-name-wrapper .action-button-wrapper .charges-wrapper {
   color: #ffffff;
@@ -6627,20 +6608,27 @@
   -ms-flex-pack: center;
   justify-content: center;
   margin: 0 3px;
+  font-weight: bold;
 }
 .dc20rpg.actor-v13 .actor-sheet-section .item-table .item-row .item-name-wrapper .action-button-wrapper .charges-wrapper input {
+  text-shadow: -1px 0 #000000, 0 1px #000000, 1px 0 #000000, 0 -1px #000000;
+  -webkit-filter: none;
+  filter: none;
   padding: 0px;
   color: #ffffff;
   width: 20px;
+  height: 16px;
   text-align: end;
 }
 .dc20rpg.actor-v13 .actor-sheet-section .item-table .item-row .item-name-wrapper:hover input {
-  height: 20px;
+  -webkit-filter: blur(3px);
+  filter: blur(3px);
 }
 .dc20rpg.actor-v13 .actor-sheet-section .item-table .item-row .item-name-wrapper:hover .action-button-wrapper {
-  -webkit-transform: scaleY(1);
-  -ms-transform: scaleY(1);
-  transform: scaleY(1);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  position: relative;
 }
 .dc20rpg.actor-v13 .actor-sheet-section .item-table .item-row .cost {
   display: -webkit-box;

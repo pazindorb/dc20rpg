@@ -1,4 +1,4 @@
-import { clearSpellList, createNewAdvancement, handleSpellList, removeItemsFromActor, removeMulticlassInfoFromActor } from "./advancements.mjs";
+import { clearSpellList, createNewAdvancement, handleSpellList, removeItemsFromActor, shouldAddFlavorFeature } from "./advancements.mjs";
 import { generateKey, toSelectOptions } from "../../../helpers/utils.mjs";
 import { SimplePopup } from "../../../dialogs/simple-popup.mjs";
 import { validateUserOwnership } from "../../../helpers/compendiumPacks.mjs";
@@ -31,7 +31,12 @@ export async function applyAdvancement(advancement, actor, talentType) {
     const keyword = actor.keywords.get(key);
     if (keyword) await keyword.update();
   }
-  if (advancement.talent) await _fillMulticlassInfo(advancement, actor, extraAdvancements, talentType);
+  if (advancement.talent) {
+    const flavorSource = shouldAddFlavorFeature(actor);
+    if (flavorSource) {
+      await _addFlavorFeatureAdvancement(flavorSource, extraAdvancements, advancement);
+    }
+  }
   return [extraAdvancements.values(), tips];
 }
 
@@ -297,66 +302,15 @@ function _prepareCompendiumFilters(advancement, key) {
   }
 }
 
-async function _fillMulticlassInfo(advancement, actor, extraAdvancements, talentType) {
-  if (!talentType || talentType === "general" || talentType === "class") return;
-
-  const multiclass = await _findSelectedMulticlassOption(advancement, actor);
-  const clazz = actor.class;
-  if (multiclass && clazz) {
-    if (_shouldAddFlavorFeature(multiclass, clazz.system.multiclass)) {
-      await _addFlavorFeatureAdvancement(multiclass, extraAdvancements, advancement);
-    }
-    await clazz.update({[`system.multiclass.${advancement.key}`]: multiclass.source});
-  }
-}
-
-async function _findSelectedMulticlassOption(advancement, actor) {
-  const multiclassOptions = [];
-  Object.values(advancement.items).forEach(itm => {
-    if (itm.removable) { // Possible multiclass candidate
-      const item = actor.items.get(itm.createdItemId);
-      const source = item.system.featureSourceItem;
-      const type = item.system.featureType;
-      const name = CONFIG.DC20RPG.UNIQUE_ITEM_IDS[type][source];
-      multiclassOptions.push({
-        source: source,
-        type: type,
-        name: name
-      })
-    }
-  })
-
-  if (multiclassOptions.length === 0) {
-    ui.notifications.error("Cannot recognize Multiclass Talent source - skipped");
-    return null;
-  }
-  if (multiclassOptions.length > 1) {
-    const options = {};
-    multiclassOptions.forEach(multiclass => options[multiclass.source] = multiclass.name);
-    const selected = await SimplePopup.select("What Class/Subclass is that Multiclass Talent from?", options);
-    return multiclassOptions.find(multiclass => multiclass.source === selected);
-  }
-  return multiclassOptions[0];
-}
-
-function _shouldAddFlavorFeature(multiclass, multiclassTalents) {
-  const talents = Object.values(multiclassTalents);
-  const sameMulticlass = talents.filter(talent => talent === multiclass.source);
-
-  if (multiclass.type === "subclass") return sameMulticlass.length === 0; 
-  if (multiclass.type === "class") return sameMulticlass.length === 1; 
-  return false;
-}
-
-async function _addFlavorFeatureAdvancement(multiclass, extraAdvancements, advancement) {
+async function _addFlavorFeatureAdvancement(source, extraAdvancements, advancement) {
   let img = "icons/magic/defensive/shield-barrier-blades-teal.webp";
   const flavorFeatures = {};
   for (const pack of game.packs) {
     if (pack.documentName === "Item") {
       const items = await pack.getDocuments();
       items.filter(item => item.type === "feature")
-            .filter(item => item.system.flavorFeature)
-            .filter(item => item.system.featureSourceItem === multiclass.source)
+            .filter(item => item.system.featureCategory === "flavor")
+            .filter(item => item.system.featureSourceItem === source)
             .forEach(item => {
               img = item.img;
               flavorFeatures[item.id] = {
@@ -374,7 +328,7 @@ async function _addFlavorFeatureAdvancement(multiclass, extraAdvancements, advan
   }
   if (Object.values(flavorFeatures).length === 0) return;
 
-  const label = `${multiclass.name} - Flavor Feature`;
+  const label = `Flavor Feature`;
   const key = generateKey();
   const extra = createNewAdvancement(true);
   extra.img = img;
@@ -388,15 +342,15 @@ async function _addFlavorFeatureAdvancement(multiclass, extraAdvancements, advan
   extraAdvancements.set(key, extra);
 }
 
-export function markItemRequirements(items, talentType, actor) {
+export function markItemRequirements(items, actor) {
   for (const item of items) {
     const requirements = item.system.requirements;
-    let requirementMissing = "";
+    const requirementMissing = [];
 
     // Required Level
     const actorLevel = actor.system.details.level;
     if (requirements.level > actorLevel) {
-      requirementMissing += `Required Level: ${requirements.level}`;
+      requirementMissing.push(`Required Level: ${requirements.level}`);
     }
 
     // Required Item
@@ -404,60 +358,64 @@ export function markItemRequirements(items, talentType, actor) {
       const itemNames = requirements.items.split(',');
       for (const name of itemNames) {
         if (actor.items.filter(item => item.name === name).length === 0) {
-          if (requirementMissing !== "") requirementMissing += "\n"; 
-          requirementMissing += `Missing Required Item: ${name}`;
+          requirementMissing.push(`Missing Required Item: ${name}`);
         }
       }
     }
 
-    const baseClassKey = actor.system.details.class.classKey;
-    const multiclass = actor.class !== undefined ? Object.values(actor.class.system.multiclass) : [];
-    // Subclass 3rd level feature requires at least one feature from Class or needs to be from your class
-    if (["expert", "master", "grandmaster", "legendary"].includes(talentType)) {
-      if (item.system.featureType === "subclass" && requirements.level === 3) {
-        const subclassKey = item.system.featureSourceItem;
-        const classKey = CONFIG.DC20RPG.SUBCLASS_CLASS_LINK[subclassKey];
-        if (!multiclass.find(key => key === classKey) && classKey !== baseClassKey) {
-          const className = CONFIG.DC20RPG.UNIQUE_ITEM_IDS.class[classKey];
-          if (requirementMissing !== "") requirementMissing += "\n"; 
-          requirementMissing += `Requires at least one talent from ${className} Class`;
-        }
+    // Multiclass requirements
+    const multiclassInfo = actor.multiclassInfo;
+    const sourceKey = item.system.featureSourceItem;
+    const className = CONFIG.DC20RPG.UNIQUE_ITEM_IDS.class[sourceKey];
+    const subclassName = CONFIG.DC20RPG.UNIQUE_ITEM_IDS.subclass[sourceKey];
+
+    // The Level 5 Class Expert Feature of a Class you have a Level 1 Class Feature from.
+    if (className && requirements.level >= 5) {
+      const multiclass = multiclassInfo.class[sourceKey] || [];
+      const basicFeature = multiclass.find(feature => feature.category === "basic");
+      if (!basicFeature) {
+        requirementMissing.push(`Missing Level 1 Class Feature from: ${className}`);
       }
     }
-    // Subclass 6th level feature requires at least one feature from that Subclass 
-    if (["master", "grandmaster", "legendary"].includes(talentType)) {
-      if (item.system.featureType === "subclass" && requirements.level === 6) {
-        const subclassKey = item.system.featureSourceItem;
-        if (!multiclass.find(key => key === subclassKey)) {
-          const subclassName = CONFIG.DC20RPG.UNIQUE_ITEM_IDS.subclass[subclassKey];
-          if (requirementMissing !== "") requirementMissing += "\n"; 
-          requirementMissing += `Requires at least one talent from ${subclassName} Subclass`;
-        }
+
+    // The Level 9 Class Master Feature of a Class you have the Level 5 Class Expert Feature from.
+    if (className && requirements.level >= 9) {
+      const multiclass = multiclassInfo.class[sourceKey] || [];
+      const expertFeature = multiclass.find(feature => feature.category === "expert");
+      if (!expertFeature) {
+        requirementMissing.push(`Missing Level 5 Class Expert Feature from: ${className}`);
       }
     }
-    // Class Capstone 8th level feature requires at least two features from that Class 
-    if (["grandmaster", "legendary"].includes(talentType)) {
-      if (item.system.featureType === "class" && requirements.level === 8) {
-        const classKey = item.system.featureSourceItem;
-        if (multiclass.filter(key => key === classKey).length < 2) {
-          const className = CONFIG.DC20RPG.UNIQUE_ITEM_IDS.class[classKey];
-          if (requirementMissing !== "") requirementMissing += "\n"; 
-          requirementMissing += `Requires at least two talents from ${className} Class`;
-        }
+
+    // The Level 3 Subclass Feature and Flavor Feature from a Subclass of a Class you have a Level 1 Class Feature from.
+    if (subclassName && requirements.level >= 3) {
+      const parentClassKey = CONFIG.DC20RPG.SUBCLASS_CLASS_LINK[sourceKey];
+      const parentMulticlass = multiclassInfo.class[parentClassKey] || []; 
+      const basicParentFeature = parentMulticlass.find(feature => feature.category === "basic");
+      if (!basicParentFeature) {
+        const parentClassName = CONFIG.DC20RPG.UNIQUE_ITEM_IDS.class[parentClassKey];
+        requirementMissing.push(`Missing Level 1 Class Feature from: ${parentClassName}`);
       }
     }
-    // Subclass Capstone 9th level feature requires at least two features from that Subclass 
-    if (["legendary"].includes(talentType)) {
-      if (item.system.featureType === "subclass" && requirements.level === 9) {
-        const subclassKey = item.system.featureSourceItem;
-        if (multiclass.filter(key => key === subclassKey).length < 2) {
-          const subclassName = CONFIG.DC20RPG.UNIQUE_ITEM_IDS.subclass[subclassKey];
-          if (requirementMissing !== "") requirementMissing += "\n"; 
-          requirementMissing += `Requires at least two talents from ${subclassName} Subclass`;
-        }
+
+    // You gain the Level 7 Subclass Expert Feature of a Subclass you have the Level 3 Subclass Feature from.
+    if (subclassName && requirements.level >= 7) {
+      const multiclass = multiclassInfo.subclass[sourceKey] || [];
+      const basicFeature = multiclass.find(feature => feature.category === "basic");
+      if (!basicFeature) {
+        requirementMissing.push(`Missing Level 3 Subclass Feature from: ${subclassName}`);
       }
     }
-    if (requirementMissing) item.requirementMissing = requirementMissing;
+
+    // The Level 10 Subclass Master Feature of a Subclass you have the Level 7 Subclass Expert Feature from.
+    if (subclassName && requirements.level >= 10) {
+      const multiclass = multiclassInfo.subclass[sourceKey] || [];
+      const expertFeature = multiclass.find(feature => feature.category === "expert");
+      if (!expertFeature) {
+        requirementMissing.push(`Missing Level 7 Subclass Feature from: ${subclassName}`);
+      }
+    }
+    if (requirementMissing.length > 0) item.requirementMissing = requirementMissing.join(", ");
   }
 }
 
@@ -527,7 +485,6 @@ export async function revertAdvancement(actor, advancement, collection) {
   if (advancement.progressPath) await clearOverridenScalingValue(advancement.parentItem, advancement.level - 1);
   if (advancement.providesSpellList) await clearSpellList(advancement.parentItem, advancement);
   await removeItemsFromActor(actor, advancement.items);
-  await removeMulticlassInfoFromActor(actor, advancement.key);
 
   // Mark Advancement as not applied
   advancement.applied = false;

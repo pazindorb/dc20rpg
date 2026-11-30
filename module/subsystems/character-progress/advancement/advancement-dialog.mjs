@@ -68,7 +68,6 @@ export class ActorAdvancement extends Dialog {
   }
 
   _prepareSuggestionFilters() {
-    const multiclass = this._getLevelMulticlassOption();
     this.suggestionFilters = {
       talent: {
         talentType: {
@@ -76,12 +75,12 @@ export class ActorAdvancement extends Dialog {
           options: {
             general: "General Talent",
             class: "Class Talent",
-            ...multiclass
+            multiclass: "Multiclass Talent"
           }
         },
         featureSource: {
           value: "",
-          options: this._prepareFeatureSourceItems(multiclass)
+          options: this._prepareFeatureSourceItems()
         }
       },
       ancestry: {
@@ -150,11 +149,6 @@ export class ActorAdvancement extends Dialog {
       attributePoints: this.actor.system.attributePoints,
       skillPoints: this.actor.system.skillPoints,
     }
-    const multiclass = this._getLevelMulticlassOption();
-    const multiclassTooltip = {
-      key: Object.keys(multiclass)[0],
-      header: Object.values(multiclass)[0]
-    }
     const advancementData = await this._getCurrentAdvancementData();
     const showItemSuggestions = this._shouldShowItemSuggestions(advancementData);
     if (!showItemSuggestions) this.suggestionsOpen = false;
@@ -164,7 +158,6 @@ export class ActorAdvancement extends Dialog {
       suggestions: this._filterSuggestedItems(),
       showItemSuggestions: showItemSuggestions,
       suggestionFilters: this.suggestionFilters,
-      multiclassTooltip: multiclassTooltip,
       applyingAdvancement: this.applyingAdvancement,
       revertingEnhancement: this.revertingEnhancement,
       tips: this.tips,
@@ -183,16 +176,6 @@ export class ActorAdvancement extends Dialog {
     }
   }
 
-  _getLevelMulticlassOption() {
-    const actorLevel = this.actor.system.details.level;
-    if (actorLevel >= 17) return {legendary: "Legendary Multiclass"}
-    if (actorLevel >= 13) return {grandmaster: "Grandmaster Multiclass"}
-    if (actorLevel >= 8) return {master: "Master Multiclass"}
-    if (actorLevel >= 6) return {expert: "Expert Multiclass"}
-    if (actorLevel >= 4) return {adept: "Adept Multiclass"}
-    return {basic: "Multiclass"}
-  }
-
   _shouldShowItemSuggestions(advancementData) {
     if (!advancementData.allowToAddItems) return false;
     const itemLimit = advancementData.addItemsOptions?.itemLimit;
@@ -200,18 +183,15 @@ export class ActorAdvancement extends Dialog {
     return advancementData.removableItemsAdded < itemLimit;
   }
 
-  _prepareFeatureSourceItems(multiclass) {
+  _prepareFeatureSourceItems() {
     if (this.currentItem.type === "class") {
-      const multiclassType = Object.keys(multiclass);
-      if (["basic", "adept"].includes(multiclassType[0])) return CONFIG.DC20RPG.UNIQUE_ITEM_IDS.class;
-      
-      let list = {} 
-      Object.entries(CONFIG.DC20RPG.UNIQUE_ITEM_IDS.class).forEach(([key, label]) => {
-        list[key] = `[Class] ${label}`;
-      });
-      Object.entries(CONFIG.DC20RPG.UNIQUE_ITEM_IDS.subclass).forEach(([key, label]) => {
-        list[key] = `[Subclass] ${label}`;
-      });
+      const actorLevel = this.actor.system.details.level;
+      if (actorLevel < 6) {
+        return CONFIG.DC20RPG.UNIQUE_ITEM_IDS.class;
+      }
+      let list = {};
+      Object.entries(CONFIG.DC20RPG.UNIQUE_ITEM_IDS.class).forEach(([key, label]) => list[key] = `[Class] ${label}`);
+      Object.entries(CONFIG.DC20RPG.UNIQUE_ITEM_IDS.subclass).forEach(([key, label]) => list[key] = `[Subclass] ${label}`);
       return list;
     }
     return {};
@@ -344,8 +324,8 @@ export class ActorAdvancement extends Dialog {
       filters.push({check: (item) => this._spellFilterMethod(item)});
       if (classSpellFilter) filters.push({check: (item) => this._classSpellFilterMethod(item)});
     }
-    // Stamina/Flavor feature Filter
-    filters.push({check: (item) => !item.system.staminaFeature && !item.system.flavorFeature});
+    // Flavor feature Filter
+    filters.push({check: (item) => item.system.featureCategory !== "flavor"});
 
     // Name Filter
     filters.push({
@@ -367,35 +347,39 @@ export class ActorAdvancement extends Dialog {
       return item.system.itemKey !== mightMatch.system.itemKey;
     });
 
-    markItemRequirements(filtered, this.suggestionFilters.talent.talentType.value, this.actor);
+    markItemRequirements(filtered, this.actor);
     if (advancement.hideRequirementMissing) return filtered.filter(item => !item.requirementMissing)
     else return filtered;
   }
 
   _talentFilterMethod(item) {
     const advancement = this.currentAdvancement;
-    const featureSource = this.suggestionFilters.talent.featureSource.value;
     const type = this.suggestionFilters.talent.talentType.value;
     switch (type) {
       case "general": 
         return this._featureType(item, "talent") && this._minLevel(item, advancement.level);
       case "class":
-        return (this._featureType(item, "class") || this._featureType(item, "subclass")) && this._minLevel(item, advancement.level) && this._featureSource(item, this.currentItem.system.itemKey);
-      case "basic":
-        return this._featureType(item, "class") && this._minLevel(item, 1) && this._featureSource(item, featureSource) && this._notCurrentItem(item);
-      case "adept":
-        return this._featureType(item, "class") && this._minLevel(item, 2) && this._featureSource(item, featureSource) && this._notCurrentItem(item);
-      case "expert":
-        return (this._featureType(item, "class") || this._featureType(item, "subclass")) && this._minLevel(item, 5) && this._featureSource(item, featureSource) && this._notCurrentItem(item);
-      case "master":
-        return (this._featureType(item, "class") || this._featureType(item, "subclass")) && this._minLevel(item, 6) && this._featureSource(item, featureSource) && this._notCurrentItem(item);
-      case "grandmaster":
-        return (this._featureType(item, "class") || this._featureType(item, "subclass")) && this._minLevel(item, 8) && this._featureSource(item, featureSource) && this._notCurrentItem(item);
-      case "legendary":
-        return (this._featureType(item, "class") || this._featureType(item, "subclass")) && this._minLevel(item, 9) && this._featureSource(item, featureSource) && this._notCurrentItem(item);
+        return this._classTalentFilter(item, advancement);
+      case "multiclass":
+        return this._multiclassFilter(item, advancement);
       default:
         return false;
     }
+  }
+
+  _classTalentFilter(item, advancement) {
+    const featureType = this._featureType(item, "class"); // Should we allow subclass talents as well? Are subclass talents even a thing? Not sure
+    const featureSource = this._featureSource(item, this.currentItem.system.itemKey);
+    return featureType && featureSource && this._minLevel(item, advancement.level) && this._notCurrentItem(item);
+  }
+
+  _multiclassFilter(item, advancement) {
+    const level = advancement.level;
+    let featureType = this._featureType(item, "class");
+    if (!featureType && level >= 6) featureType = this._featureType(item, "subclass");
+    
+    const featureSource = this._featureSource(item, this.suggestionFilters.talent.featureSource.value);
+    return featureType && featureSource && this._minLevel(item, level) && this._notCurrentItem(item);
   }
 
   _featureType(item, expected) {

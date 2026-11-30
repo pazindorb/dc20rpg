@@ -807,28 +807,20 @@
         }
 
         .action-button-wrapper {
-          background-color: var(--secondary-dark);
-          border-radius: 3px 3px 0 0;
-          border: 1px solid var(--primary-color); 
-          border-bottom: 2px solid var(--primary-color); 
-          padding: 2px 5px 0 5px;
-          margin: 0 8px;
+          margin: 0 6px;
           color: #ffffff;
-          position: absolute;
-          right: 0;
-          bottom: 0;
-          left: 0;
-          transform: scaleY(0);
-          transform-origin: bottom;
-          transition: transform 250ms ease-out;   
-          display: flex;
+          text-shadow: -1px 0 #000000, 0 1px #000000, 1px 0 #000000, 0 -1px #000000;
+
+
+          display: none;
           align-items: center;
           justify-content: start; 
-          height: 22px;
+          height: 0px;
+          top: -20px;
 
           a {
-            font-size: 12px;
-            margin: 0 2px;
+            font-size: 16px;
+            margin: 0 1px;
           }
 
           .charges-wrapper {
@@ -837,11 +829,15 @@
             align-items: center;
             justify-content: center;
             margin: 0 3px;
+            font-weight: bold;
 
             input {
+              text-shadow: -1px 0 #000000, 0 1px #000000, 1px 0 #000000, 0 -1px #000000;
+              filter: none;
               padding: 0px;
               color: #ffffff;
               width: 20px;
+              height: 16px;
               text-align: end;
             }
           }
@@ -849,11 +845,14 @@
 
         &:hover {
           input {
-            height: 20px;
+            // height: 20px;
+            filter: blur(3px);
           }
 
           .action-button-wrapper {
-            transform: scaleY(1);
+            // transform: scaleY(1);
+            display: flex;
+            position: relative;
           }
         }
       }

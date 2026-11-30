@@ -739,6 +739,14 @@ DC20RPG.DROPDOWN_DATA.featureSourceTypes = {
   other: "Other"
 }
 
+DC20RPG.DROPDOWN_DATA.featureCategories = {
+  basic: "Basic Feature",
+  expert: "Expert Feature",
+  master: "Master Feature",
+  flavor: "Flavor Feature",
+  talent: "Talent"
+}
+
 DC20RPG.DROPDOWN_DATA.conditions = {
   bleeding: "Bleeding",
   blinded: "Blinded",

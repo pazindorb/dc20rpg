@@ -26,7 +26,7 @@ import {prepareRollData, prepareRollDataForEffectCall } from "./actor/actor-roll
 export class DC20RpgActor extends Actor {
 
   get class() {
-    return this.items.get(this.system.details.class.id);
+    return this.items.get(this.system.details?.class?.id);
   }
 
   get targetHash() {
