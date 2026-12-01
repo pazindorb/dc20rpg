@@ -247,7 +247,6 @@ function _getCheckPath(details, actor) {
     case "attributeCheck": case "spellCheck": case "martialCheck": case "primeCheck":
       return `checks.${details.checkKey}`;
     case "attackCheck": return "attack";
-    case "initiative":  return "initiative";
     case "deathSave":   return "deathSave";
     case "save":        return _getSavePath(details.checkKey, actor);
     case "lang":        return _getLangPath(actor);

@@ -22,7 +22,6 @@ export default class DynamicRollModifierFields extends foundry.data.fields.Schem
           cha: new f.ArrayField(new f.StringField(), {required: true}),
         }),
         deathSave: new f.ArrayField(new f.StringField(), {required: true}),
-        initiative: new f.ArrayField(new f.StringField(), {required: true}),
         skills: new f.ArrayField(new f.StringField(), {required: true}),
       }),
       againstYou: new f.SchemaField({

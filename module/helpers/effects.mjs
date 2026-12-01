@@ -415,7 +415,6 @@ export function getEffectModifiableKeys() {
     "system.dynamicRollModifier.onYou.checks.prime": "DRM: Prime Check",
     "system.dynamicRollModifier.onYou.checks.mar": "DRM: Martial Check",
     "system.dynamicRollModifier.onYou.checks.spe": "DRM: Spell Check",
-    "system.dynamicRollModifier.onYou.initiative": "DRM: Initiative Check",
     "system.dynamicRollModifier.onYou.skills": "DRM: Skill Check",
 
     "system.dynamicRollModifier.onYou.saves.all": "DRM: All Attribute Saves",

@@ -30,11 +30,6 @@ export class DC20Roll {
       case "flat": 
         break;
 
-      case "initiative":
-        partial = ` + @special.initiative`;
-        rollType = "initiative";
-        break;
-
       case "mig": case "agi": case "int": case "cha": 
         partial = ` + @${key}`;
         rollType = "attributeCheck";
@@ -230,7 +225,7 @@ export class DC20Roll {
     if (!costsSubracted) return;
 
     // 2. Pre Item Roll Events
-    if (["attackCheck", "spellCheck", "attributeCheck", "skillCheck", "initiative"].includes(sheetRollData.type)) await runEventsFor("rollCheck", actor);
+    if (["attackCheck", "spellCheck", "attributeCheck", "skillCheck"].includes(sheetRollData.type)) await runEventsFor("rollCheck", actor);
     if (["save"].includes(sheetRollData.type)) await runEventsFor("rollSave", actor);
 
     // 3. Evaluate Roll

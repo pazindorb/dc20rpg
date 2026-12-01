@@ -139,10 +139,6 @@ function _specialRollTypes(actor) {
 	// Language Check
 	special.languageCheck = Math.max(int.check, cha.check);
 
-	// Initiative Check
-	const CM = actor.system.details.combatMastery;
-	special.initiative = agi.check + CM;
-
 	data.special = special;
 }
 

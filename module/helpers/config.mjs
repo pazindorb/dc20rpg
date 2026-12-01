@@ -216,7 +216,6 @@ export function initDC20Config() {
   for (const [key, label] of Object.entries(CONFIG.DC20RPG.ROLL_KEYS.skillChecks)) rollKey[`${key}#skillCheck`] = label;
   for (const [key, label] of Object.entries(CONFIG.DC20RPG.ROLL_KEYS.tradeChecks)) rollKey[`${key}#skillCheck`] = label;
   rollKey["language#attributeCheck"] = "Language Check";
-  rollKey["initiative#initiative"] = "Initiative";
   rollKey["deathSave#deathSave"] = "Death Save";
   CONFIG.DC20RPG.ROLL_KEYS.rollKeys = rollKey;
 }

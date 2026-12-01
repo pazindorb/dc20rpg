@@ -149,7 +149,6 @@ function _setValues(form, actor, itemCards) {
 
   _text(form.getTextField("Attack Check"), prime + combatMastery);
   _text(form.getTextField("Save DC"), 10 + prime + combatMastery);
-  _text(form.getTextField("Initiative"), actor.system.special.initiative);
   // ================== COLUMN 2 ==================
 
 
