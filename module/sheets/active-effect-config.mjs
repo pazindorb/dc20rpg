@@ -50,6 +50,7 @@ export class DC20RpgActiveEffectConfig extends foundry.applications.sheets.Activ
     initialized.actions.systemBuilder = this._onSystemsBuilder;
     initialized.actions.editMacro = this._onEffectMacro;
     initialized.actions.statusEffects = this._onAddStatusEffectChanges;
+    initialized.actions.saveDescription = this._onSaveDescription;
     return initialized;
   }
 
@@ -67,6 +68,14 @@ export class DC20RpgActiveEffectConfig extends foundry.applications.sheets.Activ
     };
 
     return context;
+  }
+
+  async _onSaveDescription() {
+    const input = this.element.querySelector('[name="description"]');
+    if (!this.isEditable || !input || input.disabled) return;
+
+    if (input.isDirty?.()) input.save();
+    await this.document.update({description: input.value});
   }
 
   async _onSystemsBuilder(event, target) {

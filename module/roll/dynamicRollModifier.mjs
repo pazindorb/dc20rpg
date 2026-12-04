@@ -12,8 +12,9 @@ export async function runItemDRMCheck(item, actor, initial={adv: 0, dis: 0, modi
 
   if (item.system.actionType === "attack") {
     const attack = item.system.attack;
+    const targetDefence = attack.targetDefence; // TODO: we don't consider overriding targetDefence by enhacement here -should we? very niche case
     const rangeType = rollMenu.rangeType || attack.rangeType; // We want to update it if roll menu modified it
-    const validationData = {actorAskingForCheck: actor, rangeType: rangeType, attackType: attack.checkType, item: item};
+    const validationData = {actorAskingForCheck: actor, rangeType: rangeType, attackType: attack.checkType, item: item, targetDefence: targetDefence};
 
     // DRM on you
     const attackPath = "system.dynamicRollModifier.onYou.attack";

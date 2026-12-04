@@ -358,6 +358,13 @@
         <a class="fa-pen-to-square fa-solid fa-lg margin-left-5 {{#unless enhancement.modifications.macros.postItemRoll}}empty{{/unless}}" data-action="editRootedMacro" data-type="enhancement" data-macro-key="postItemRoll" data-key="{{key}}" data-tooltip="{{localize "dc20rpg.item.sheet.enh.postItemRoll"}}"></a>
       </div>
     </div>
+    <hr/>
+
+    {{!-- Configuration --}}
+    <div class="form-group">
+      <label>{{localize "dc20rpg.item.sheet.enh.priority"}}</label>
+      <input type="checkbox" name="system.enhancements.{{key}}.priority" {{checked enhancement.priority}}/>
+    </div>
 
   </div>
   {{/unless}}

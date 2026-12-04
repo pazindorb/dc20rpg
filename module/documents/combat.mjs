@@ -312,36 +312,49 @@ export class DC20RpgCombat extends Combat {
   }
 
   async _onStartTurn(currentCombatant, context) {
-    const actor = currentCombatant.actor;
-    if (!actor) return;
-    const transformedActorId = currentCombatant.token?.flags?.dc20rpg?.transformationHistory?.actorId;
+    const slot = this.getCombatantsInSlot(currentCombatant);
+    if (context.skipped && slot.includes(this.turns[context.turn + 1])) return;
+    if (context.round === this.previous.round && slot.some(combatant => combatant.id === this.previous.combatantId)) return;
 
-    await this._deathsDoorCheck(actor);
-    await this._sustainCheck(actor);
-    await actor.refresh.on("roundStart");
-    runEventsFor("turnStart", actor);
-    reenableEventsOn("turnStart", actor);
-    this._runEventsForAllCombatants("actorWithIdStartsTurn", actorIdFilter(actor.id, transformedActorId));
-    actor.help.clear();
-    actor.heldAction.clear();
-    await super._onStartTurn(currentCombatant, context);
+    for (const combatant of slot) {
+      const actor = combatant.actor;
+      if (!actor) continue;
+      const transformedActorId = combatant.token?.flags?.dc20rpg?.transformationHistory?.actorId;
+
+      await this._deathsDoorCheck(actor);
+      await this._sustainCheck(actor);
+      await actor.refresh.on("roundStart");
+      runEventsFor("turnStart", actor);
+      reenableEventsOn("turnStart", actor);
+      this._runEventsForAllCombatants("actorWithIdStartsTurn", actorIdFilter(actor.id, transformedActorId));
+      actor.help.clear();
+      actor.heldAction.clear();
+      await super._onStartTurn(combatant, context);
+    }
   }
 
   async _onEndTurn(currentCombatant, context) {
-    const actor = currentCombatant.actor;
-    if (!actor) return;
-    const transformedActorId = currentCombatant.token?.flags?.dc20rpg?.transformationHistory?.actorId;
-    const currentRound = this.turn === 0 ? this.round - 1 : this.round; 
-    await actor.refresh.on("roundEnd");
-    runEventsFor("turnEnd", actor);
-    runEventsFor("nextTurnEnd", actor, currentRoundFilter(actor, currentRound));
-    reenableEventsOn("turnEnd", actor);
-    this._runEventsForAllCombatants("actorWithIdEndsTurn", actorIdFilter(actor.id, transformedActorId));
-    this._runEventsForAllCombatants("actorWithIdEndsNextTurn", actorIdFilter(actor.id, transformedActorId), currentRound);
-    await actor.heldAction.saveMcpState();
-    await actor.mcp.clear();
-    await actor.move.clear();
-    await super._onEndTurn(currentCombatant, context);
+    const slot = this.getCombatantsInSlot(currentCombatant);
+    const advancing = context.round < this.current.round || context.turn < this.current.turn;
+    if (advancing && slot.includes(this.turns[context.turn + 1])) return;
+    if (context.round === this.current.round && slot.some(combatant => combatant.id === this.current.combatantId)) return;
+
+    for (const combatant of slot) {
+      const actor = combatant.actor;
+      if (!actor) continue;
+      const transformedActorId = combatant.token?.flags?.dc20rpg?.transformationHistory?.actorId;
+      const currentRound = context.round;
+      await actor.refresh.on("roundEnd");
+      runEventsFor("turnEnd", actor);
+      runEventsFor("nextTurnEnd", actor, currentRoundFilter(actor, currentRound));
+      reenableEventsOn("turnEnd", actor);
+      this._runEventsForAllCombatants("actorWithIdEndsTurn", actorIdFilter(actor.id, transformedActorId));
+      this._runEventsForAllCombatants("actorWithIdEndsNextTurn", actorIdFilter(actor.id, transformedActorId), currentRound);
+      await actor.heldAction.saveMcpState();
+      await actor.mcp.clear();
+      await actor.move.clear();
+      await super._onEndTurn(combatant, context);
+    }
   }
 
   async _onEnter(combatant) {

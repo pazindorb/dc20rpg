@@ -6,6 +6,7 @@ import { chargeDisplayData, extractResourceCost, getResourceDisplayData } from "
 import { evaluateFormula } from "../../helpers/rolls.mjs";
 import { generateKey, getValueFromPath, toggleCheck, useCostFormat } from "../../helpers/utils.mjs";
 import { itemDetailsToHtml } from "../../sheets/item-sheet/item-sheet-details.mjs";
+import DC20RpgActiveEffect from "../activeEffect.mjs";
 import { DC20RpgItem } from "../item.mjs";
 import { AgainstStatus, TargetModifier, Enhancement, Formula, ItemMacro, RollRequest } from "./item-creators.mjs";
 
@@ -1581,6 +1582,7 @@ function _collectFromItemAndEnhancements(item) {
 
     const addsEffect = enh.modifications.addsEffect;
     if (addsEffect && (addsEffect.system.addToChat || addsEffect.system.applyToTemplate)) {
+      DC20RpgActiveEffect.injectEnhancementDataToEffect(enh.modifications.addsEffect, enh);
       effects.push(enh.modifications.addsEffect);
     }
 

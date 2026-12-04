@@ -309,7 +309,7 @@ export class Area {
   async #handleSustain(region, sustain) {
     if (!region || !sustain) return;
     const actor = await fromUuid(sustain.actorUuid)
-    if (actor) actor.addRegionToSustain(sustain.itemId, region.uuid);
+    if (actor) await actor.addRegionToSustain(sustain.itemId, region.uuid);
   }
 
   async #runMacro(macroKey, data) {

@@ -48,6 +48,16 @@ export default class DC20RpgActiveEffect extends foundry.documents.ActiveEffect 
   //======================================
   //=           STATIC HELPERS           =
   //======================================
+  static injectEnhancementDataToEffect(effectData, enhancement) {
+    for (const change of effectData.system.changes) {
+
+      // Inject enhancement stack
+      if (change.value.includes("#ENH#")) {
+        change.value = change.value.replaceAll("#ENH#", enhancement.number);
+      }
+    }
+  }
+
   static enhanceEffectData(effectData, options={}) {
     const actor = options.actor;
     if (!actor) return;
@@ -259,7 +269,7 @@ export default class DC20RpgActiveEffect extends foundry.documents.ActiveEffect 
       await runEventsFor("effectApplied", this.parent, effectEventsFilters(this.name, this.statuses, this.system.effectKey), {createdEffect: this}); 
       await reenableEventsOn("effectApplied", this.parent, effectEventsFilters(this.name, this.statuses, this.system.effectKey), {createdEffect: this}); 
       if (this.preventCreation) return false;
-      this.updateSource({start: {...this.constructor.getEffectStart(), ...data.start}});
+      this.updateSource({start: this.constructor.getEffectStart()});
     }
     super._preCreate(data, options, user);
   }
@@ -289,7 +299,7 @@ export default class DC20RpgActiveEffect extends foundry.documents.ActiveEffect 
   async _shouldAddToSustainList(sustained) {
     if (!sustained.isSustained) return;
     const actor = await fromUuid(sustained.actorUuid);
-    if (actor) actor.addEffectToSustain(sustained.itemId, this.uuid);
+    if (actor) await actor.addEffectToSustain(sustained.itemId, this.uuid);
   }
 
   async runMacro(additionalFields) {

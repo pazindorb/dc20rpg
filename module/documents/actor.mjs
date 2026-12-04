@@ -25,6 +25,8 @@ import {prepareRollData, prepareRollDataForEffectCall } from "./actor/actor-roll
  */
 export class DC20RpgActor extends Actor {
 
+  #sustainEffectQueue = new foundry.utils.Semaphore(1);
+
   get class() {
     return this.items.get(this.system.details?.class?.id);
   }
@@ -652,11 +654,11 @@ export class DC20RpgActor extends Actor {
   }
 
   async addEffectToSustain(key, effectUuid) {
-    const sustain = this.system.sustain[key];
-    if (!sustain) return;
-    const linkedEffects = sustain.linkedEffects;
-    linkedEffects.push(effectUuid);
-    await this.gmUpdate({[`system.sustain.${key}.linkedEffects`]: linkedEffects});
+    await this.#sustainEffectQueue.add(async () => {
+      const sustain = this.system.sustain[key];
+      if (!sustain || sustain.linkedEffects.includes(effectUuid)) return;
+      await this.gmUpdate({[`system.sustain.${key}.linkedEffects`]: [...sustain.linkedEffects, effectUuid]});
+    });
   }
 
   async addRegionToSustain(key, regionUuid) {

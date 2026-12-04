@@ -62,11 +62,12 @@ function _runCritAndCritFailEvents(coreRoll, actor, rollMenu) {
   }
 }
 
-function _applySelfOnRollffects(item, actor, shouldSustain) {
+async function _applySelfOnRollffects(item, actor, shouldSustain) {
   const effects = item.effects.filter(effect => effect.system.applyToSelf).map(effect => effect.toObject(false));
   // COLLECT FROM ENHANCEMENTS
   item.enhancements.active.values().forEach(enh => {
     if (enh.modifications.addsEffect && enh.modifications.addsEffect.system.applyToSelf) {
+      DC20RpgActiveEffect.injectEnhancementDataToEffect(enh.modifications.addsEffect, enh);
       effects.push(enh.modifications.addsEffect);
     }
   })
@@ -74,9 +75,8 @@ function _applySelfOnRollffects(item, actor, shouldSustain) {
   for (const effectData of effects) {
     DC20RpgActiveEffect.enhanceEffectData(effectData, {actor: actor});
     if (shouldSustain) {
-      DC20RpgActiveEffect.gmCreate(effectData, {parent: actor}).then(created => {
-        if (created && created[0]) actor.addEffectToSustain(item.id, created[0].uuid)
-      })
+      const created = await DC20RpgActiveEffect.gmCreate(effectData, {parent: actor});
+      if (created && created[0]) await actor.addEffectToSustain(item.id, created[0].uuid)
     }
     else {
       DC20RpgActiveEffect.gmCreate(effectData, {parent: actor, ignoreResponse: true});

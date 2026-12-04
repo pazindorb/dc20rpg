@@ -183,7 +183,7 @@ function _handleStatus(data, token) {
 //==========================================
 //=               AUTO LINK                =
 //==========================================
-const EXCLUDE = new Set(["attack","object","spell","move","jump","throw"]);
+const EXCLUDE = new Set(["attack","object","spell","move","jump","throw","maneuver"]);
 const UUID_TOKEN_RE = /@UUID\[[^\]]+]\{[^}]*}/g;
 
 const escapeRegex = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

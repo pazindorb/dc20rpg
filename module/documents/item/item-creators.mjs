@@ -5,6 +5,7 @@ export class Enhancement {
   number = 0;
   defaultState = 0;
   repeatable = false;
+  priority = false;
   preventModification = false;
   description = "";
   hide = false;

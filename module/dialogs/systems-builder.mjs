@@ -175,7 +175,7 @@ const SYSTEM_BUILDER_FIELDS = [
   // Damage/Healing Event Type, Manipulate Resource Event Type, GFM Value, DRM Value 
   {
     key: "value",
-    format: "numeric",
+    format: "string",
     type: ["globalFormulaModifiers", "dynamicRollModifier", "events"],
     customLabel: (fields, type) => {
       if (type === "dynamicRollModifier") return "dc20rpg.dialog.systemsBuilder.drmValue";
@@ -469,7 +469,12 @@ export class SystemsBuilder extends DC20Dialog {
       if (this.#shouldSkip(field)) continue;
 
       let value = field.value;
-      if (field.format === "string") value = `"${field.value}"`;
+      if (field.format === "string" && field.key !== "value") {
+        if (value.includes('"')) {
+          value = value.replaceAll('"', "'");
+        }
+        value = `"${value}"`;
+      }
       finalString.push(`"${field.key}": ${value}`);
     }
 

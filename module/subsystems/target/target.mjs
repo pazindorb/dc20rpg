@@ -700,7 +700,7 @@ export class DC20Target {
     for (const modifier of await this.getMatchingTargetModifiers({calcData: calcData, hit: this.hit})) {
       const flags = modifier.flags;
       if (flags) {
-        ignore.limited = new Set([...ignore.limited, ...Object.keys(flags.ignoreLimited)]);
+        ignore.limited = new Set([...ignore.limited, ...Object.keys(flags.ignoreLimited || {})]);
         ignore.resistance = new Set([...ignore.resistance, ...Object.keys(flags.ignoreResistance)]);
         ignore.immune = new Set([...ignore.immune, ...Object.keys(flags.ignoreImmune)]);
       }

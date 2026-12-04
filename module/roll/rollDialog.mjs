@@ -337,18 +337,24 @@ export class RollDialog extends DC20Dialog {
   }
 
   _prepareEnhancements(enhancements, item) {
-    const prepared = {};
+    const priority = {};
+    const standard = {};
     for (const [key, enh] of enhancements.entries()) {
-      prepared[key] = {...enh};
-      if (item) {
-        prepared[key].useCost = item.use.enhancementCostDisplayData(key);
-      }
-      else {
-        const itm = this.actor.items.get(enh.sourceItemId);
-        if (itm) prepared[key].useCost = itm.use.enhancementCostDisplayData(key);
-      }
+      if (enh.priority) this.#prepareEnhancement(enh, key, item, priority);
+      else this.#prepareEnhancement(enh, key, item, standard);
     }
-    return prepared;
+    return {...priority, ...standard};
+  }
+
+  #prepareEnhancement(enhancement, key, item, prepared) {
+    prepared[key] = {...enhancement}
+    if (item) {
+      prepared[key].useCost = item.use.enhancementCostDisplayData(key);
+    }
+    else {
+      const itm = this.actor.items.get(enhancement.sourceItemId);
+      if (itm) prepared[key].useCost = itm.use.enhancementCostDisplayData(key);
+    }
   }
 
   _prepareCoreFormula(context) {

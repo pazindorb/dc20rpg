@@ -267,11 +267,11 @@
     <legend>{{localize "dc20rpg.dialog.rollDialog.cost"}}</legend>
     {{#ifCond expectedCost.resources.mana '||' expectedCost.resources.stamina}}
     <div class="spend-limit">
-      <i class="fa-solid fa-gauge-max fa-2x margin-right-10"></i>
+      <span class="margin-left-3 margin-right-5">Limit:</span>
 
       {{!-- Mana Spend Limit --}}
       {{#if expectedCost.resources.mana}}
-      <ul class="cost-printer">
+      <ul class="cost-printer margin-left-5">
         <li class="cost mana {{#if manaSpendLimit.exceeds}}exceeds{{/if}}" data-tooltip="{{localize "dc20rpg.dialog.rollDialog.manaLimit"}}{{#if manaSpendLimit.modified}} {{localize "dc20rpg.dialog.rollDialog.modifiedLimit"}}{{/if}}">
           <b>{{manaSpendLimit.amount}}</b>
           <i class="mp fa-star cost-icon fa-solid"></i>
@@ -281,7 +281,7 @@
 
       {{!-- Stamina Spend Limit --}}
       {{#if expectedCost.resources.stamina}}
-      <ul class="cost-printer">
+      <ul class="cost-printer margin-left-5">
         <li class="cost stamina {{#if staminaSpendLimit.exceeds}}exceeds{{/if}}" data-tooltip="{{localize "dc20rpg.dialog.rollDialog.staminaLimit"}}{{#if staminaSpendLimit.modified}} {{localize "dc20rpg.dialog.rollDialog.modifiedLimit"}}{{/if}}">
           <b>{{staminaSpendLimit.amount}}</b>
           <i class="sp fa-hand-fist cost-icon fa-solid"></i>
