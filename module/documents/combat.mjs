@@ -407,6 +407,7 @@ export class DC20RpgCombat extends Combat {
       if (confirmed) {
         const subtracted = confirmed === "free" || actor.resources.ap.checkAndSpend(1);
         if (!subtracted) actor.dropSustain(key, "Not enough AP to sustain.");
+        else runEventsFor("sustain", actor, [], {sustain: sustain});
       }
       else {
         actor.dropSustain(key, "You decided not to sustain it anymore.");

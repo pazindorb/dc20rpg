@@ -2,8 +2,8 @@
 <div class="row">
   <a class="use-modified margin-top-3 margin-right-5 fa-lg {{#if formula.useModified}}fa-solid{{else}}fa-regular{{/if}} fa-square-pen" 
       data-target-hash="{{../targetHash}}" data-category="{{../category}}" data-index="{{index}}" data-tooltip="{{localize "dc20rpg.chat.modifiedRoll"}}"></a>
-  {{#if formula.overridenDefence}}
-  <i class="fa-solid fa-arrows-rotate" data-tooltip="{{varLocalize "dc20rpg.chat.overridenDefence." formula.overridenDefence ""}}"></i>
+  {{#if formula.modified.overrideDefence}}
+  <i class="fa-solid {{#ifCond formula.modified.overrideDefence '===' "area"}}fa-burst{{else}}fa-bullseye-pointer{{/ifCond}}" data-tooltip="{{varLocalize "dc20rpg.chat.defaultDefence." formula.modified.overrideDefence ""}}"></i>
   {{/if}}
 
   <div class="{{../category}}">

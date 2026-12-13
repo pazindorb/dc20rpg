@@ -65,6 +65,11 @@
       <input type="checkbox" name="system.condition" {{checked system.condition}}/>
       <p class="hint">{{localize "dc20rpg.effect.sheet.conditionTitle"}}</p>
     </div>
+    <div class="form-group">
+      <label for="{{rootId}}-system.statusStacks">{{localize "dc20rpg.effect.sheet.statusStacks"}}</label>
+      <input type="text" value="{{system.statusStacks}}" name="system.statusStacks" placeholder="1" data-dtype="Number">
+      <p class="hint">{{localize "dc20rpg.effect.sheet.statusStacksHint"}}</p>
+    </div>
     {{formGroup fields.statuses value=source.statuses options=statuses rootId=rootId classes="statuses"}}
   </fieldset>
 </section>

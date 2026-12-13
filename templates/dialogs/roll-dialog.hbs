@@ -3,7 +3,7 @@
   <div class="header">
     <div class="name-wrapper" 
     {{#if item}}data-hover="tooltip" data-tooltip-type="item" data-item-id="{{item._id}}"{{/if}} 
-    {{#if header.description}}data-hover="tooltip" data-tooltip-type="custom" data-header="{{header.name}}" data-img="{{header.img}}" data-description="{{header.description}}" {{/if}}>
+    {{#if header.description}}data-tooltip="{{header.description}}"{{/if}}>
       <img src="{{header.img}}"/>
       <span>{{header.name}}</span>
     </div>
@@ -90,6 +90,7 @@
     </div>
 
     {{!-- Enhancements --}}
+    {{#unless rollMenu.hideEnhancements}}
     {{#eachOrder enhancements groupBy="sourceItemId" as |enhancement key|}}
       {{#unless enhancement.hide}}
       <div class="enh-row">
@@ -134,6 +135,7 @@
       </div>
       {{/unless}}
     {{/eachOrder}}
+    {{/unless}}
   </fieldset>
 
   {{!-- Roll Menu --}}

@@ -331,6 +331,8 @@ function _jump(actor) {
 function _size(actor) {
 	const size = actor.system.size;
 	size.category += size.increaseBy;
+	if (size.category < 0) size.category = 0;
+	if (size.category > 7) size.category = 7; 
 }
 
 function _precisionDefence(actor) {

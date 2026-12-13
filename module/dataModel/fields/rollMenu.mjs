@@ -18,6 +18,7 @@ export default class RollMenu extends foundry.data.fields.SchemaField {
       ignoreMCP: new f.BooleanField({required: true, initial: false}),
       free: new f.BooleanField({required: true, initial: false}),
       comboAction: new f.NumberField(init0),
+      hideEnhancements: new f.BooleanField({required: true, initial: false}),
       ...fields
     };
     if (!item) return super(fields, options);
@@ -64,7 +65,8 @@ async function _clearRollMenu(object) {
     versatile: false,
     halfCover: false,
     tqCover: false,
-    comboAction: 0
+    comboAction: 0,
+    hideEnhancements: false
   }
 
   await object.update({["system.rollMenu"]: clearRollMenu})

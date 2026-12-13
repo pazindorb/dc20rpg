@@ -265,6 +265,7 @@ DC20RPG.allEventTriggers = {
   attack: "Attack Roll",
   rollItem: "Any Item Roll",
   move: "Movement",
+  sustain: "Sustain",
   crit: "On Nat 20",
   critFail: "On Nat 1",
   never: "Never",

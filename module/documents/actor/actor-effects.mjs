@@ -13,7 +13,9 @@ export function prepareStatuses(actor) {
       if (actor.statuses.has(statusId)) {
         const status = actor.statuses.get(statusId);
         status.effects.push({name: effect.name, id: effect.id, isStatusEffect: isStatusEffect, isLocked: isLocked});
-        if (status.stackable) status.stack += 1;
+        if (status.stackable) {
+          status.stack += effect.system.statusStacks || 1;
+        }
         else {
           effect.disabled = true;
           effect.suspended = `Effect suspended by: '${status.effects[0].name}'`
@@ -35,7 +37,7 @@ export function prepareStatuses(actor) {
           description: status.description,
           stackable: status.stackable,
           condition: status.system.condition,
-          stack: 1,
+          stack: effect.system.statusStacks || 1,
           effects: [{name: effect.name, id: effect.id, isStatusEffect: isStatusEffect, isLocked: isLocked}]
         })
       }

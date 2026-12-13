@@ -211,7 +211,7 @@ async function _respectRollOutcome(roll, event, actor) {
       case "runMacro": 
         const effect = actor.getEffectById(event.effectId);
         if (!effect) break;
-        await effect.runMacro({event: event, extras: {success: true}});
+        await effect.runMacro({event: event, extras: {success: true, roll: roll}});
         break;
 
       case "applyDamage":
@@ -241,7 +241,7 @@ async function _respectRollOutcome(roll, event, actor) {
       case "runMacro": 
         const effect = actor.getEffectById(event.effectId);
         if (!effect) break;
-        await effect.runMacro({event: event, extras: {success: false}});
+        await effect.runMacro({event: event, extras: {success: false, roll: roll}});
         break;
 
       case "applyDamage":
@@ -279,18 +279,22 @@ async function _resourceManipulation(value, key, label, actor) {
 
 async function _runPreTrigger(event, actor) {
   if (!event.preTrigger) return true;
+
+  // Automated Confirmation
+  if (event.preTrigger === "runMacro") {
+    const effect = actor.getEffectById(event.effectId);
+    if (!effect) return false;
+    const isValid = await effect.runMacro({event: event, extras: {preTrigger: true}});
+    return isValid;
+  }
+
+  // Manual Confirmation
   const label = event.label || event.effectName;
   const spendApMessage = `You need to spend 1 AP to trigger "${label}" event as part of that action. Proceed?`;
   const defaultMessage = `Do you want to trigger "${label}" event as a part of that action?`;
   const message = event.customMessage || (event.preTrigger === "spendAP" ? spendApMessage : defaultMessage);
   const confirmation = await SimplePopup.confirm(message);
   if (!confirmation) {
-    // Disable event until enabled by reenablePreTriggerEvents() method
-    if (event.preTrigger === "disable") {
-      const effect = await _disableEffect(event.effectId, actor);
-      if (effect) preTriggerTurnedOffEvents.push(effect); 
-      return false;
-    }
     if (event.preTrigger === "skip") {
       return false;
     }

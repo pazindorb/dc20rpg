@@ -31,6 +31,11 @@ export function enhanceStatusEffectWithExtras(effect, extras) {
   if (extras.mergeDescription) {
     effect.description += extras.mergeDescription;
   }
+  if (extras.flags) {
+    if (!effect.flags.dc20rpg) effect.flags.dc20rpg = {};
+    effect.flags.dc20rpg = {...effect.flags.dc20rpg, ...extras.flags}
+  }
+
   if (extras.untilFirstTimeTriggered) {
     changes.forEach(change => _enhnanceDynamicRollModifier(change));
     changes.push(_newEvent("targetConfirm", effect.name, extras.actorId)); 

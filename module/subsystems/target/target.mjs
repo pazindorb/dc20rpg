@@ -165,6 +165,7 @@ export class DC20Target {
       each5Value: roll.each5Value,
       failValue: roll.failValue,
       dontMerge: roll.dontMerge,
+      overrideDefence: roll.overrideDefence
     }
   }
 

@@ -105,7 +105,7 @@ export async function updateActorHp(actor, updateData) {
     // When only current HP was changed
     else if (newHealth.current !== undefined) {
       const preventHpRegen = actor.system.globalModifier.prevent.hpRegeneration;
-      if (preventHpRegen) {
+      if (preventHpRegen && actorsHealth.current < newHealth.current) {
         ui.notifications.error('You cannot regain any HP');
         delete updateData.system.resources.health;
         return updateData;

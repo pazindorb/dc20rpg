@@ -16,6 +16,7 @@ export class DC20BaseActiveEffectData extends foundry.data.ActiveEffectTypeDataM
         actorUuid: new f.StringField({required: true}),
         itemId: new f.StringField({required: true}),
       }),
+      statusStacks: new f.NumberField({ required: true, nullable: false, integer: true, initial: 1 }),
       statusId: new f.StringField({required: true}),
       condition: new f.BooleanField({required: true, initial: false}),
       duration: new f.SchemaField({

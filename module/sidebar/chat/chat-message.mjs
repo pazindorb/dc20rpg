@@ -355,8 +355,7 @@ export class DC20ChatMessage extends ChatMessage {
     }
 
     const targetSpecificEffects = await target.getTargetSpecificEffects(calcData);
-    const chatEffects = this.system.effects.filter(effect => effect.system.addToChat);
-    target.effects = [...chatEffects, ...targetSpecificEffects];
+    target.effects = [...this.chatEffects, ...targetSpecificEffects];
 
     const targetSpecificStatuses = await target.getTargetSpecificStatuses(calcData);
     this.#prepareStatuses(targetSpecificStatuses)
@@ -396,6 +395,7 @@ export class DC20ChatMessage extends ChatMessage {
         break;
 
       case "roll": 
+        this.chatEffects = this.system.effects.filter(effect => effect.system.addToChat);
         await this.#prepareRollData(options);
         this.content = await this.#renderRollMessageContent();
         break;
@@ -875,7 +875,7 @@ export class DC20ChatMessage extends ChatMessage {
       DC20RpgActiveEffect.gmCreate(effectData, {parent: target.actor, ignoreResponse: true});
     }
     else {
-      const effectData = this.system.effects[data.index];
+      const effectData = this.chatEffects[data.index];
       DC20RpgActiveEffect.enhanceEffectData(effectData, enhanceData);
       effectData.system.chatMessageId = this.id;
       effectData.flags.dc20rpg.applierHash = applierHash;

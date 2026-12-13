@@ -52,7 +52,7 @@ export default class DC20RpgActiveEffect extends foundry.documents.ActiveEffect 
     for (const change of effectData.system.changes) {
 
       // Inject enhancement stack
-      if (change.value.includes("#ENH#")) {
+      if (typeof change.value === "string" && change.value.includes("#ENH#")) {
         change.value = change.value.replaceAll("#ENH#", enhancement.number);
       }
     }
@@ -121,6 +121,15 @@ export default class DC20RpgActiveEffect extends foundry.documents.ActiveEffect 
   //=            PREPARE DATA            =
   //======================================
   prepareDerivedData() {
+    // inject number of stacks to changes
+    if (this.parent instanceof Actor) {
+      for (const change of this.system.changes) {
+        const stack = this.system.statusStacks || 1;
+        if (typeof change.value === "string" && change.value.includes("#STACK#")) {
+          change.value = change.value.replaceAll("#STACK#", stack);
+        }
+      }
+    }
     super.prepareDerivedData();
   }
 
@@ -291,7 +300,7 @@ export default class DC20RpgActiveEffect extends foundry.documents.ActiveEffect 
       }
       this._shouldAddToSustainList(data.system.sustained);
     }
-    if (data.system.refreshTarget) {
+    if (data.system.refreshTarget && this.getOwningActor()) {
       DC20ChatMessage.refreshTarget(this.getOwningActor().targetHash);
     }
   }

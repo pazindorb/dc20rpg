@@ -293,7 +293,7 @@ const SYSTEM_BUILDER_FIELDS = [
     key: "preTrigger",
     format: "string",
     type: ["events"],
-    selectOptions: (fields, type) => {return {"": "", skip: "Skip Event for that Roll", spendAP: "Spend 1 AP to Activate"}}
+    selectOptions: (fields, type) => {return {"": "", skip: "Skip Event for that Roll", spendAP: "Spend 1 AP to Activate", runMacro: "Validate with Macro"}}
   },
   {
     key: "confirmation",
@@ -304,7 +304,7 @@ const SYSTEM_BUILDER_FIELDS = [
     key: "customMessage",
     format: "string",
     type: ["globalFormulaModifiers", "dynamicRollModifier", "events"],
-    filter: (fields, type) => fields.confirmation?.value || fields.preTrigger?.value
+    filter: (fields, type) => fields.confirmation?.value || (fields.preTrigger?.value && fields.preTrigger?.value !== "runMacro")
   },
   // ============== STANDARD EVENT FIELDS ================
   {
