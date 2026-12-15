@@ -302,6 +302,7 @@ export class ActorAdvancement extends Dialog {
   _filterSuggestedItems() {
     const advancement = this.currentAdvancement;
     if (!advancement) return [];
+    if (!advancement.allowToAddItems) return [];
 
     const currentItem = this.currentItem;
     if (!currentItem) return [];
@@ -347,7 +348,7 @@ export class ActorAdvancement extends Dialog {
       return item.system.itemKey !== mightMatch.system.itemKey;
     });
 
-    markItemRequirements(filtered, this.actor);
+    markItemRequirements(filtered, this.actor, advancement);
     if (advancement.hideRequirementMissing) return filtered.filter(item => !item.requirementMissing)
     else return filtered;
   }

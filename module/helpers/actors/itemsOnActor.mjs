@@ -1,6 +1,6 @@
 import { SimplePopup } from "../../dialogs/simple-popup.mjs";
 import { DC20RpgItem } from "../../documents/item.mjs";
-import { applyAdvancements, createNewAdvancement, handleSpellList, removeAdvancements } from "../../subsystems/character-progress/advancement/advancements.mjs";
+import { applyAdvancements, createNewAdvancement, handleAncestrySize, handleSpellList, removeAdvancements } from "../../subsystems/character-progress/advancement/advancements.mjs";
 import { generateKey } from "../utils.mjs";
 
 //================================================
@@ -151,6 +151,7 @@ async function addUniqueItemToActor(item, actor) {
         applyAdvancements(actor, actorLevel, null, item, null, null, oldActorData);
         break;
       case "ancestry":
+        await handleAncestrySize(actor);
         applyAdvancements(actor, actorLevel, null, null, item, null, oldActorData);
         break;
       case "background":
@@ -288,12 +289,11 @@ function _mergeAdvancements(first, second) {
   advancement.customTitle = "Select Your Ancestry Traits";
   advancement.allowToAddItems = true;
   advancement.addItemsOptions.itemType = "ancestry";
-  advancement.addItemsOptions.preFilters = '{"featureType": "ancestry"}';
   advancement.addItemsOptions.helpText = "Add more Ancestry Traits";
   advancement.mustChoose = true;
   advancement.pointAmount = 5;
   advancement.repeatable = true;
-  advancement.repeatAt = [0,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  advancement.repeatAt = [0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
   advancement.items = items;
   return advancement;
 }

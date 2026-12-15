@@ -227,16 +227,21 @@ export class DC20RpgCombat extends Combat {
     await this.synchronizeCompanionSlots();
     await this.assignUnslottedCombatants();
     for (const combatant of this.combatants) {
-      const actor = combatant.actor;
-      if (!actor) continue;
-      actor.refresh.on("combatStart");
-      runEventsFor("combatStart", actor);
-      reenableEventsOn("combatStart", actor);
-      if (actor.type === "character") {
-        actor.move.startingMovement();
-      }
+      await this._startCombatActionFor(combatant);
     }
     return await super.startCombat();
+  }
+
+  async _startCombatActionFor(combatant) {
+    const actor = combatant.actor;
+    if (!actor) return;
+
+    actor.refresh.on("combatStart");
+    runEventsFor("combatStart", actor);
+    reenableEventsOn("combatStart", actor);
+    if (actor.type === "character") {
+      actor.move.startingMovement();
+    }
   }
 
   /** @override **/
@@ -247,16 +252,22 @@ export class DC20RpgCombat extends Combat {
 
     if (combatant) combatant.actor.mcp.clear();
     this.combatants.forEach(combatant => {
-      const actor = combatant.actor;
-      actor.heldAction.clear();
-      actor.help.clear();
-      actor.help.clear(null, "combat");
-      actor.refresh.on("combatEnd");
-      runEventsFor("combatEnd", actor);
-      reenableEventsOn("combatEnd", actor);
+      this._endCombatActionFor(combatant);
     });
     await super.endCombat();
     if (token) token.renderFlags.set({refreshTurnMarker: true});
+  }
+
+  async _endCombatActionFor(combatant) {
+    const actor = combatant.actor;
+    if (!actor) return;
+
+    actor.heldAction.clear();
+    actor.help.clear();
+    actor.help.clear(null, "combat");
+    actor.refresh.on("combatEnd");
+    runEventsFor("combatEnd", actor);
+    reenableEventsOn("combatEnd", actor);
   }
 
   /** @override **/
@@ -360,6 +371,8 @@ export class DC20RpgCombat extends Combat {
   async _onEnter(combatant) {
     await super._onEnter(combatant);
     if (!this.started || this.getSlotNumber(combatant) !== null) return;
+    await this._startCombatActionFor(combatant);
+
     const owner = this._getSharingOwner(combatant);
     if (owner && Number.isFinite(owner.initiative)) await this.assignSlot(combatant, this.getSlotNumber(owner));
     else await this.assignSlot(combatant, this.nextSlotNumber);

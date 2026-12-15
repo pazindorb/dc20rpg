@@ -4,7 +4,7 @@ import { SpellStore } from "../../dialogs/spell-store.mjs";
 import { runTemporaryItemMacro, runTemporaryMacro } from "../../helpers/macros.mjs";
 import { chargeDisplayData, extractResourceCost, getResourceDisplayData } from "../../helpers/resources.mjs";
 import { evaluateFormula } from "../../helpers/rolls.mjs";
-import { generateKey, getValueFromPath, toggleCheck, useCostFormat } from "../../helpers/utils.mjs";
+import { generateKey, getValueFromPath, shouldCopyEnhancement, useCostFormat } from "../../helpers/utils.mjs";
 import { itemDetailsToHtml } from "../../sheets/item-sheet/item-sheet-details.mjs";
 import DC20RpgActiveEffect from "../activeEffect.mjs";
 import { DC20RpgItem } from "../item.mjs";
@@ -46,14 +46,14 @@ export function enrichWithHelpers(item) {
 //==================================//==================================
 export function _enrichUseCostObject(item) {
   item.use.hasCharges = !!item.system.costs.charges.max;
-  item.use.canRemoveCharge = (amount) => _canRemoveCharge(amount, item);
+  item.use.canRemoveCharge = (amount, options={}) => _canRemoveCharge(amount, item, options);
   item.use.removeCharge = async (amount, delayDeletion=false) => await _removeCharge(amount, delayDeletion, item);
   item.use.useCharges = async () => await _useCharges(item);
   item.use.addCharge = async (amount) => await _addCharge(amount, item);
   item.use.regainCharges = async (half=false) => await _regainCharges(half, item);
 
   if (item.type === "consumable") {
-    item.use.canConsumeQuantity = (amount=1) => _canConsumeQuantity(amount, item);
+    item.use.canConsumeQuantity = (amount=1, options={}) => _canConsumeQuantity(amount, item, options);
     item.use.consumeQuantity = async (amount=1, delayDeletion=false) => await _consumeQuantity(amount, delayDeletion, item);
     item.use.gainQuantity = async (amount=1) => await _gainQuantity(amount, item);
   }
@@ -69,13 +69,13 @@ export function _enrichUseCostObject(item) {
 //==================================
 //             CHARGES             =
 //==================================
-function _canRemoveCharge(amount, item) {
+function _canRemoveCharge(amount, item, options={}) {
   if (!amount) return true;
   amount = parseInt(amount);
 
   const charges = item.system.costs.charges;
   if (charges.current - amount < 0) {
-    ui.notifications.error(`Cannot subract charges (${amount}) from '${item.name}'.`);
+    if (!options.silent) ui.notifications.error(`Cannot subract charges (${amount}) from '${item.name}'.`);
     return false;
   }
   return true;
@@ -138,14 +138,14 @@ async function _regainCharges(half, item) {
 //==================================
 //            QUANTITY             =
 //==================================
-function _canConsumeQuantity(amount, item) {
+function _canConsumeQuantity(amount, item, options={}) {
   if (!item.system.consume) return true;
   if (!amount) return true;
   amount = parseInt(amount);
 
   const newAmount = item.system.quantity - amount;
   if (newAmount < 0) {
-    ui.notifications.error(`Cannot consume quantity (${amount}) from '${item.name}'.`);
+    if (!options.silent) ui.notifications.error(`Cannot consume quantity (${amount}) from '${item.name}'.`);
     return false;
   }
   return true;
@@ -758,9 +758,13 @@ function _allEnhancements(item, collected=new Set(), iteration=0) {
         if (item.id === itm.system.usesWeapon?.weaponId) continue; //Infinite loop when it happends
         if (item.type === "infusion") continue; // We don't want to copy enhancemetns from infusions
         const copyConfig = itm.system.copyEnhancements;
-        if (copyConfig?.copy && toggleCheck(itm, copyConfig?.linkWithToggle)) {
-          if (copyConfig?.onlyMaintained) enhancements = new Map([...enhancements, ...itm.enhancements.maintained]);
-          else enhancements = new Map([...enhancements, ..._allEnhancements(itm, collected, iteration + 1)]);
+        if (copyConfig?.copy && shouldCopyEnhancement(copyConfig, itm)) {
+          if (copyConfig?.onlyMaintained) {
+            enhancements = new Map([...enhancements, ...itm.enhancements.maintained]);
+          }
+          else {
+            enhancements = new Map([...enhancements, ..._allEnhancements(itm, collected, iteration + 1)]);
+          }
         }
       }
 

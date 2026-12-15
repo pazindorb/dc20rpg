@@ -245,6 +245,7 @@ export class RollDialog extends DC20Dialog {
       context.enhancements = this._prepareEnhancements(this.item.enhancements.all, this.item);
       context.hasDetails = context.usesWeapon || context.multiCheck || context.usesAmmo || context.multiFaceted;
       context.hasAreas = this.hasAreas;
+      context.canDualWield = this.#canDualWield(this.item);
 
       if (context.usesAmmo) context.ammoSelection = this.item.ammo.options();
       if (context.usesWeapon) context.weaponSelection = this.actor.getAllItemsWithType(["weapon"], [], true);
@@ -334,6 +335,17 @@ export class RollDialog extends DC20Dialog {
       ...this.actor,
       DRMChecked: this.DRMChecked
     };
+  }
+
+  #canDualWield(item) {
+    let weapon = item.type === "weapon" ? item : null;
+    if (item.system?.usesWeapon?.weaponId) {
+      weapon = item.get(item.system.usesWeapon.weaponId);
+    }
+    if (!weapon) return false;
+
+    const isHeavy = weapon.system?.properties?.twoHanded?.active;
+    return !isHeavy;
   }
 
   _prepareEnhancements(enhancements, item) {

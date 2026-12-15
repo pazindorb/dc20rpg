@@ -193,7 +193,7 @@
       <div class="row">
         <a class="toggle fa-lg {{#if rollMenu.ignoreMCP}}fa-solid{{else}}fa-light{{/if}} fa-check-to-slot" data-cType="activable" style="height:30px" data-path="system.rollMenu.ignoreMCP" data-tooltip="{{localize 'dc20rpg.sheet.rollMenu.ignoreMCP'}}"></a>
         {{#if rollMenu.comboAction}}<span style="font-size: 24px; margin-right: -18px;">{{rollMenu.comboAction}}</span>{{/if}}
-        <a class="toggle fa-lg {{#if rollMenu.comboAction}}fa-solid{{else}}fa-light{{/if}} fa-swords" data-cType="toggle" style="height:30px" data-max="9" data-path="system.rollMenu.comboAction" data-tooltip="{{localize 'dc20rpg.sheet.rollMenu.comboAction'}}"></a>
+        <a class="toggle fa-lg {{#if rollMenu.comboAction}}fa-solid{{else}}fa-light{{/if}} fa-hand-holding-hand" data-cType="toggle" style="height:30px" data-max="9" data-path="system.rollMenu.comboAction" data-tooltip="{{localize 'dc20rpg.sheet.rollMenu.comboAction'}}"></a>
       </div>
 
       {{#if drmCheckRunning}}
@@ -229,6 +229,9 @@
       <div class="row margin-top-10 modifications">
         {{#if item.system.properties.versatile.active}}
         <a class="toggle {{#if rollMenu.versatile}}fa-solid{{else}}fa-light{{/if}} fa-hand" data-cType="activable" data-path="system.rollMenu.versatile" data-tooltip="{{localize 'dc20rpg.sheet.rollMenu.versatile'}}"></a>
+        {{/if}}
+        {{#if canDualWield}}
+        <a class="toggle {{#if rollMenu.dualWielding}}fa-solid{{else}}fa-light{{/if}} fa-swords" data-cType="activable" data-path="system.rollMenu.dualWielding" data-tooltip="{{localize 'dc20rpg.sheet.rollMenu.dualWielding'}}"></a>
         {{/if}}
         <a class="toggle {{#if rollMenu.flanks}}fa-solid{{else}}fa-light{{/if}} fa-maximize" data-cType="activable" data-path="system.rollMenu.flanks" data-tooltip="{{localize 'dc20rpg.sheet.rollMenu.flanks'}}"></a>
         <a class="toggle {{#if rollMenu.halfCover}}fa-solid{{else}}fa-light{{/if}} fa-shield-halved" data-cType="activable" data-path="system.rollMenu.halfCover" data-tooltip="{{localize 'dc20rpg.sheet.rollMenu.halfCover'}}"></a>

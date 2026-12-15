@@ -265,7 +265,10 @@ export class DC20RpgActor extends Actor {
 
     // Apply all changes
     const overrides = {};
-    const replacementData = this.getRollData();
+    // CHANGE: We don't want to use default formula replacement that Foundry v14 introduced. 
+    // We have our own that we controll. This part of the code is removed
+    // const replacementData = this.getRollData();
+    const replacementData = {};
     for ( const change of changes ) {
       const result = ActiveEffect.applyChange(this, change, {replacementData});
       if ( foundry.utils.isPlainObject(result) ) Object.assign(overrides, result);

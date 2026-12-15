@@ -197,17 +197,16 @@ function _subclassBlueprint(item) {
 
 function _ancestryBlueprint(item) {
   const advancement = createNewAdvancement();
-  advancement.name = "Ancestry Traits";
+  advancement.name = `${item.name} Traits`;
   advancement.level = 0;
   advancement.customTitle = "Select Your Ancestry Traits";
   advancement.allowToAddItems = true;
   advancement.addItemsOptions.itemType = "ancestry";
-  advancement.addItemsOptions.preFilters = '{"featureType": "ancestry"}';
   advancement.addItemsOptions.helpText = "Add more Ancestry Traits";
   advancement.mustChoose = true;
   advancement.pointAmount = 5;
   advancement.repeatable = true;
-  advancement.repeatAt = [0,0,0,0,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0];
+  advancement.repeatAt = [0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
   item.update({[`system.advancements.${generateKey()}`]: advancement});
 }
 

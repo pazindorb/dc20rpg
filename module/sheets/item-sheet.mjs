@@ -1,6 +1,6 @@
 import { prepareActiveEffectsForItem } from "../helpers/effects.mjs";
 import { duplicateItemData, prepareContainer, prepareItemData, preprareSheetData } from "./item-sheet/item-sheet-data.mjs";
-import { generateKey, getValueFromPath } from "../helpers/utils.mjs";
+import { generateKey, getValueFromPath, toCamelCase } from "../helpers/utils.mjs";
 import DC20RpgActiveEffect from "../documents/activeEffect.mjs";
 import { createCustomProperty, getForItemType, removeItemFromContainer, removeResourceFromItem, rollTemplateSelect } from "./item-sheet/item-sheet-helper.mjs";
 import { createTemporaryMacro } from "../helpers/macros.mjs";
@@ -106,6 +106,7 @@ export class DC20ItemSheet extends foundry.applications.api.HandlebarsApplicatio
     initialized.actions.openItemCreator = this._onOpenItemCreator;
     initialized.actions.openSpellStore = () => SpellStore.open(this.item, {allowAddingSpells: true});
     initialized.actions.addStandardProperty = this._onAddStandardProperty;
+    initialized.actions.generateItemKey = this._onGenerateItemKey;
     return initialized;
   }
 
@@ -787,6 +788,11 @@ export class DC20ItemSheet extends foundry.applications.api.HandlebarsApplicatio
   async _onOpenItemCreator(event, target) {
     const itemData = await openItemCreator(this.item.type, {blueprint: this.item.toObject()});
     if (itemData) await this.item.update(itemData);
+  }
+
+  async _onGenerateItemKey() {
+    const key = toCamelCase(this.item.name);
+    await this.item.update({["system.itemKey"]: key});
   }
 
   async _onAddStandardProperty() {

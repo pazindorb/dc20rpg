@@ -137,7 +137,7 @@
 
                 {{!-- Death's Door --}}
                 {{#if system.death.active}}
-                <a class="fa-solid fa-skull death" data-action="deathSave" style="color: #c90101" data-tooltip="{{localize 'dc20rpg.death.roll'}}" ></a>
+                <a class="fa-solid fa-skull death" data-action="deathSave" style="color: #c90101" data-tooltip="{{localize 'dc20rpg.sheet.deathsDoor'}}: <b>{{system.death.treshold}}</b><br>{{localize 'dc20rpg.death.roll'}}" ></a>
                 {{else}}
                 <i class="fa-solid fa-skull death" data-tooltip="{{localize 'dc20rpg.sheet.deathsDoor'}}: <b>{{system.death.treshold}}</b>" ></i>
                 {{/if}}

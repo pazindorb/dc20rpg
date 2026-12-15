@@ -77,7 +77,7 @@ export class DC20RpgTokenDocument extends TokenDocument {
     if (!size) return;
     if (this.flags?.dc20rpg?.notOverrideSize) return;
 
-    const spaceOccupation = size.spaceOccupation || this._sizeCategoryToSpaces(size.category);
+    const spaceOccupation = this._sizeCategoryToSpaces(size.category, size.modifyOccupiedSpaces);
     this._updateSize(spaceOccupation);
   }
 
@@ -88,13 +88,14 @@ export class DC20RpgTokenDocument extends TokenDocument {
     const size = this.actor?.system?.size;
     if (!size || this.flags?.dc20rpg?.notOverrideSize) return result;
 
-    const spaceOccupation = size.spaceOccupation || this._sizeCategoryToSpaces(size.category);
+    const spaceOccupation = this._sizeCategoryToSpaces(size.category, size.modifyOccupiedSpaces);
     this.updateSource({width: spaceOccupation, height: spaceOccupation});
     return result;
   }
 
-  _sizeCategoryToSpaces(category) {
-    switch(category) {
+  _sizeCategoryToSpaces(category, modifyOccupiedSpaces=0) {
+    const spaceOccupationCategory = category + modifyOccupiedSpaces;
+    switch(spaceOccupationCategory) {
       case 0: return 0.5;
       case 3: return 2;
       case 4: return 3;

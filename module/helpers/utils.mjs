@@ -128,6 +128,20 @@ export function kebabCaseToStandard(inputString) {
     .join(' '); 
 }
 
+export function toCamelCase(text) {
+  if (!text) return "";
+
+  return text
+    .trim()
+    .split(/\s+/)
+    .map((word, index) => {
+      const normalizedWord = word.toLowerCase();
+      if (index === 0) return normalizedWord;
+      return normalizedWord.charAt(0).toUpperCase() + normalizedWord.slice(1);
+    })
+    .join("");
+}
+
 export function generateKey() {
   return foundry.utils.randomID();
 }
@@ -199,6 +213,12 @@ export function applyStatusToEffect(effect, statusId) {
 
 export function toggleCheck(item, itemSpecificCondition) {
   if (item.system.toggle?.toggleable && itemSpecificCondition) return item.system.toggle.toggledOn;
+  return true;
+}
+
+export function shouldCopyEnhancement(copyConfig, source) {
+  if (!toggleCheck(source, copyConfig?.linkWithToggle)) return false;
+  if (copyConfig?.hideWhenNoCharges && !source.use.canRemoveCharge(1, {silent: true})) return false;
   return true;
 }
 

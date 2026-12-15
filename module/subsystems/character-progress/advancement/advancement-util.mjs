@@ -342,7 +342,7 @@ async function _addFlavorFeatureAdvancement(source, extraAdvancements, advanceme
   extraAdvancements.set(key, extra);
 }
 
-export function markItemRequirements(items, actor) {
+export function markItemRequirements(items, actor, advancement) {
   for (const item of items) {
     const requirements = item.system.requirements;
     const requirementMissing = [];
@@ -357,7 +357,9 @@ export function markItemRequirements(items, actor) {
     if (requirements.items) {
       const itemNames = requirements.items.split(',');
       for (const name of itemNames) {
-        if (actor.items.filter(item => item.name === name).length === 0) {
+        const hasItem = actor.items.find(item => item.name === name);
+        const itemOnAdvancement = Object.values(advancement.items).filter(item => item.selected).find(item => item.name === name);
+        if (!hasItem && !itemOnAdvancement) {
           requirementMissing.push(`Missing Required Item: ${name}`);
         }
       }
@@ -370,7 +372,7 @@ export function markItemRequirements(items, actor) {
     const subclassName = CONFIG.DC20RPG.UNIQUE_ITEM_IDS.subclass[sourceKey];
 
     // The Level 5 Class Expert Feature of a Class you have a Level 1 Class Feature from.
-    if (className && requirements.level >= 5) {
+    if (multiclassInfo && className && requirements.level >= 5) {
       const multiclass = multiclassInfo.class[sourceKey] || [];
       const basicFeature = multiclass.find(feature => feature.category === "basic");
       if (!basicFeature) {
@@ -379,7 +381,7 @@ export function markItemRequirements(items, actor) {
     }
 
     // The Level 9 Class Master Feature of a Class you have the Level 5 Class Expert Feature from.
-    if (className && requirements.level >= 9) {
+    if (multiclassInfo && className && requirements.level >= 9) {
       const multiclass = multiclassInfo.class[sourceKey] || [];
       const expertFeature = multiclass.find(feature => feature.category === "expert");
       if (!expertFeature) {
@@ -388,7 +390,7 @@ export function markItemRequirements(items, actor) {
     }
 
     // The Level 3 Subclass Feature and Flavor Feature from a Subclass of a Class you have a Level 1 Class Feature from.
-    if (subclassName && requirements.level >= 3) {
+    if (multiclassInfo && subclassName && requirements.level >= 3) {
       const parentClassKey = CONFIG.DC20RPG.SUBCLASS_CLASS_LINK[sourceKey];
       const parentMulticlass = multiclassInfo.class[parentClassKey] || []; 
       const basicParentFeature = parentMulticlass.find(feature => feature.category === "basic");
@@ -399,7 +401,7 @@ export function markItemRequirements(items, actor) {
     }
 
     // You gain the Level 7 Subclass Expert Feature of a Subclass you have the Level 3 Subclass Feature from.
-    if (subclassName && requirements.level >= 7) {
+    if (multiclassInfo && subclassName && requirements.level >= 7) {
       const multiclass = multiclassInfo.subclass[sourceKey] || [];
       const basicFeature = multiclass.find(feature => feature.category === "basic");
       if (!basicFeature) {
@@ -408,14 +410,16 @@ export function markItemRequirements(items, actor) {
     }
 
     // The Level 10 Subclass Master Feature of a Subclass you have the Level 7 Subclass Expert Feature from.
-    if (subclassName && requirements.level >= 10) {
+    if (multiclassInfo && subclassName && requirements.level >= 10) {
       const multiclass = multiclassInfo.subclass[sourceKey] || [];
       const expertFeature = multiclass.find(feature => feature.category === "expert");
       if (!expertFeature) {
         requirementMissing.push(`Missing Level 7 Subclass Feature from: ${subclassName}`);
       }
     }
+    
     if (requirementMissing.length > 0) item.requirementMissing = requirementMissing.join(", ");
+    else item.requirementMissing = "";
   }
 }
 

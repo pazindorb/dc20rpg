@@ -79,6 +79,7 @@ class DC20UsableItemData extends DC20BaseItemData {
         copyFor: new f.StringField({required: true, initial: ""}),
         linkWithToggle: new f.BooleanField({required: true, initial: false}),
         onlyMaintained: new f.BooleanField({required: true, initial: false}),
+        hideWhenNoCharges: new f.BooleanField({required: true, initial: false}),
       }),
       range: new f.SchemaField({
         melee: new f.NumberField({ required: true, nullable: true, integer: true, initial: 1 }),

@@ -7,6 +7,7 @@ import { hideTooltip, itemTooltip } from "../../../helpers/tooltip.mjs";
 import { openItemCreator } from "../../../dialogs/item-creator.mjs";
 import { DC20RpgItem } from "../../../documents/item.mjs";
 import { DC20RpgActor } from "../../../documents/actor.mjs";
+import { handleAncestrySize } from "../advancement/advancements.mjs";
 
 export class CharacterCreationWizard extends Dialog {
 
@@ -307,6 +308,7 @@ export class CharacterCreationWizard extends Dialog {
     await DC20RpgItem.gmCreate(this.actorData.ancestry, {parent: actor});
     await DC20RpgItem.gmCreate(this.actorData.background, {parent: actor});
     await DC20RpgItem.gmCreate(this.actorData.class, {parent: actor});
+    handleAncestrySize(actor);
 
     // Refresh actor resources
     actor.resources.iterate().forEach(resource => resource.regain("max"));

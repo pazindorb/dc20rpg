@@ -30,6 +30,7 @@ export default class RollMenu extends foundry.data.fields.SchemaField {
       flanks: new f.BooleanField({required: true, initial: false}),
       halfCover: new f.BooleanField({required: true, initial: false}),
       tqCover: new f.BooleanField({required: true, initial: false}),
+      dualWielding: new f.BooleanField({required: true, initial: false}),
       ...fields
     };
     
@@ -65,6 +66,7 @@ async function _clearRollMenu(object) {
     versatile: false,
     halfCover: false,
     tqCover: false,
+    dualWielding: false,
     comboAction: 0,
     hideEnhancements: false
   }

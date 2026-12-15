@@ -108,6 +108,11 @@ export async function handleSpellList(toCheck, toUpdate) {
 	return selected;
 }
 
+export async function handleAncestrySize(actor) {
+	const small = await SimplePopup.open("confirm", {message: "Choose Your Size", confirmLabel: "Small", denyLabel: "Medium"}, {actor: actor});
+	await actor.update({["system.size.category"]: (small ? 1 : 2)});
+}
+
 async function _chooseSpellList(options, header, type) {
 	const inputs = [];
 	for (const option of options) {

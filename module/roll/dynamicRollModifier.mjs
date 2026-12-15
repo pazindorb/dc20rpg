@@ -22,6 +22,9 @@ export async function runItemDRMCheck(item, actor, initial={adv: 0, dis: 0, modi
 
     // Versatile
     const versatileResult = rollMenu.versatile ? [{modifier: "+ 2", label: "Versatile - holds weapon in 2 hands", targetHash: actor.targetHash}] : [];
+
+    // Dual Wielding
+    const dualWieldingResult = rollMenu.dualWielding ? [{type: "adv", value: 1, label: "Dual Wielding - attack with 2nd weapon", targetHash: actor.targetHash}] : [];
     
     // Close Quarters
     let closeQuartersResult = [];
@@ -37,7 +40,7 @@ export async function runItemDRMCheck(item, actor, initial={adv: 0, dis: 0, modi
       }
     }
 
-    results = [...results, ...attackResult, ...versatileResult, ...closeQuartersResult];
+    results = [...results, ...attackResult, ...versatileResult, ...dualWieldingResult, ...closeQuartersResult];
 
     // Target Checks
     const attackTargetPath = "system.dynamicRollModifier.againstYou.attack";

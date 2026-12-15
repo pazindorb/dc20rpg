@@ -133,6 +133,10 @@ export class DC20RpgToken extends foundry.canvas.placeables.Token {
   }
 
   async isTokenFlanked(byToken) {
+    // skip if actor cannot be flanked
+    const ignoreFlanking = this.actor.system?.globalModifier?.ignore?.flanking;
+    if (ignoreFlanking) return;
+
     const enemyDispositions = DC20RpgTokenDocument.getEnemyTokenDispositionsFor(this.document.disposition);
     const tokens = (await this.getTokensInRange(1))
                   .filter(token => enemyDispositions.includes(token.document.disposition))

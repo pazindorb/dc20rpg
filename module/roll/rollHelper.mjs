@@ -2,7 +2,7 @@ import { extractGFModValue } from "../dataModel/fields/actor/GFM.mjs";
 import { runTemporaryMacro } from "../helpers/macros.mjs";
 import { chargeDisplayData, extractResourceCost, getResourceDisplayData } from "../helpers/resources.mjs";
 import { evaluateFormula } from "../helpers/rolls.mjs";
-import { generateKey, getLabelFromKey } from "../helpers/utils.mjs";
+import { generateKey, getLabelFromKey, shouldCopyEnhancement } from "../helpers/utils.mjs";
 
 export function labelForItemRoll(item) {
   const actionType = item.system.actionType;
@@ -308,6 +308,8 @@ export function sheetRollDataFrom(data={}, actor) {
   const enhancemetns = new Map();
   for (const item of actor.items.values()) {
     if (!item.enhancements) continue;
+    const copyConfig = item.system.copyEnhancements;
+    if (!shouldCopyEnhancement(copyConfig, item)) continue;
 
     for (const [key, enhancement] of item.enhancements.maintained.entries()) {
       if (enhancement?.copyToSheetRoll?.[copyHash]) {

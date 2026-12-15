@@ -1,7 +1,7 @@
 import { SystemsBuilder } from "../dialogs/systems-builder.mjs";
 import { getEffectModifiableKeys } from "../helpers/effects.mjs";
 import { createTemporaryMacro } from "../helpers/macros.mjs";
-import { applyStatusToEffect } from "../helpers/utils.mjs";
+import { applyStatusToEffect, toCamelCase } from "../helpers/utils.mjs";
 
 export class DC20RpgActiveEffectConfig extends foundry.applications.sheets.ActiveEffectConfig {
 
@@ -51,6 +51,7 @@ export class DC20RpgActiveEffectConfig extends foundry.applications.sheets.Activ
     initialized.actions.editMacro = this._onEffectMacro;
     initialized.actions.statusEffects = this._onAddStatusEffectChanges;
     initialized.actions.saveDescription = this._onSaveDescription;
+    initialized.actions.generateEffectKey = this._onGenerateEffectKey;
     return initialized;
   }
 
@@ -76,6 +77,11 @@ export class DC20RpgActiveEffectConfig extends foundry.applications.sheets.Activ
 
     if (input.isDirty?.()) input.save();
     await this.document.update({description: input.value});
+  }
+
+  async _onGenerateEffectKey() {
+    const key = toCamelCase(this.document.name);
+    await this.document.update({["system.effectKey"]: key});
   }
 
   async _onSystemsBuilder(event, target) {

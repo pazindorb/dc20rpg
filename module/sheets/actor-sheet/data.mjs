@@ -249,8 +249,8 @@ function _prepareMovementOneliners(movements, jump, oneliners) {
 
 function _prepareSensesOneliners(senses, oneliners) {
   for (const [key, sense] of Object.entries(senses)) {
-    if (sense.range > 0) {
-      const label = `${sense.label} (${sense.range})`;
+    if (sense.value > 0) {
+      const label = `${sense.label} (${sense.value})`;
       oneliners.senses.content.push({oneliner: label, icon: "fa-solid fa-square fa-2xs"})
     }
   }

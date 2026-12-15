@@ -331,7 +331,7 @@ export function getEffectModifiableKeys() {
     // Creature size
     "system.size.category": "Size (Base Category)",
     "system.size.increaseBy": "Size (Increase by)",
-    "system.size.spaceOccupation": "Size (Override Occupied Spaces)",
+    "system.size.modifyOccupiedSpaces": "Size (Modify Occupied Spaces by)",
 
     // Attack and Save
     "system.attackMod.bonus.spell": "Spell Attack Bonus",
@@ -367,7 +367,8 @@ export function getEffectModifiableKeys() {
 
     // Global Modifiers
     "system.globalModifier.ignore.difficultTerrain": "Ignore Difficult Terrain",
-    "system.globalModifier.ignore.flanking": "Ignore being Flanked",
+    "system.globalModifier.ignore.flanking": "Flanking: You cannot be flanked",
+    "system.globalModifier.prevent.flanking": "Flanking: You cannot flank others",
     "system.globalModifier.martial.ignore.closeQuarters": "Ignore Close Quarters (Martial Attack)",
     "system.globalModifier.spell.ignore.closeQuarters": "Ignore Close Quarters (Spell Attack)",
     "system.globalModifier.martial.ignore.longRange": "Ignore Long Range Disadvantage (Martial Attack)",
@@ -379,7 +380,6 @@ export function getEffectModifiableKeys() {
     "system.globalModifier.prevent.goUnderAP": "Prevent from going under X AP",
     "system.globalModifier.prevent.hpRegeneration": "Prevent any HP regeneration", 
     "system.globalModifier.prevent.criticalHit": "Prevent Critical Hit benefits against you", 
-    "system.globalModifier.prevent.flanking": "This creature cannot flank",
     
     "system.globalModifier.melee.threat": "Melee Range Threat",
     "system.globalModifier.martial.range.melee": "Martial Melee Range (bonus)",
