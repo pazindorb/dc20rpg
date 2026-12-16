@@ -6,7 +6,7 @@ import { DC20RpgCombatant } from "../documents/combatant.mjs";
 import { DC20RpgItem } from "../documents/item.mjs";
 import { DC20RpgTokenDocument } from "../documents/token.mjs";
 import { DC20Roll } from "../roll/rollApi.mjs";
-import { ColorSetting } from "../settings/colors.mjs";
+import { ColorSetting, resetColorPalette } from "../settings/colors.mjs";
 import { forceRunMigration } from "../settings/migrationRunner.mjs";
 import { addStatusWithIdToActor, getStatusWithId, hasStatusWithId, removeStatusWithIdFromActor } from "../statusEffects/statusUtils.mjs";
 import { makeMoveAction } from "./actors/actions.mjs";
@@ -70,7 +70,8 @@ export function prepareDC20Tools() {
     DC20RpgToken,
     ColorSetting,
     migration: {
-      refreshSkillStoreWithDefault
+      refreshSkillStoreWithDefault,
+      resetColorPalette
     }
   }
 

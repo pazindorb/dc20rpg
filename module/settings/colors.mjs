@@ -8,9 +8,15 @@ export function prepareColorPalette() {
   Object.entries(color).forEach(([key, color]) => root.setProperty(key, color));
 }
 
+export async function resetColorPalette() {
+  await game.settings.set("dc20rpg", "colorPaletteStore", null);
+  await game.settings.set("dc20rpg", "colorPaletteStore", defaultColorPalette());
+}
+
 export function defaultColorPalette() {
   return {
-    default: _defaultColors()
+    default: _defaultColors(),
+    color: _colorCoded(),
   }
 }
 function _defaultColors() {
@@ -107,15 +113,16 @@ function _defaultColors() {
     ['--storage-sidetab-image-color']: "#3c8316a3",
 
     // Markers
+    ['--mig']: "",
+    ['--agi']: "",
+    ['--cha']: "",
+    ['--int']: "",
+    ['--att']: "",
+    ['--mar']: "",
+    ['--spe']: "",
+    ['--prime']: "",
     ['--default-damage']: "#7b0505",
     ['--default-healing']: "#01830c",
-    ['--mig']: "#d80808",
-    ['--agi']: "#d1b308",
-    ['--cha']: "#08b616",
-    ['--int']: "#0c79df",
-    ['--mar']: "#ffffff",
-    ['--spe']: "#ffffff",
-    ['--prime']: "#ad03b3",
     ['--bludgeoning']: "#7b0505",
     ['--piercing']: "#7b0505",
     ['--slashing']: "#7b0505",
@@ -130,6 +137,126 @@ function _defaultColors() {
     ['--true']: "#7b0505",
     ['--heal']: "#01830c",
     ['--temporary']: "#01830c",
+  }
+}
+function _colorCoded() {
+  return {
+    ['--primary-color']: "#741a89",
+    ['--primary-light']: "#917996",
+    ['--primary-dark']: "#5a265f",
+    ['--primary-darker']: "#3f0344",
+    
+    ['--secondary-color']: "#c0c0c0",
+    ['--secondary-dark']: "#646464",
+    ['--secondary-darker']: "#262626",
+    ['--secondary-lighter']: "#dfdfdf",
+    ['--secondary-light-alpha']: "#dfdfdfcc",
+
+    ['--table-1']: "#5a265f",
+    ['--table-2']: "#48034e",
+
+    ['--dark-red']: "#b20000",
+    ['--unequipped']: "#c5c5c5a3",
+    ['--equipped']: "#88a16f",
+    ['--attuned']: "#c7c172",
+    ['--activated-effect']: "#77adad",
+    ['--item-selected']: "#ac45d5a6",
+
+    ['--action-point']: "#610064",
+    ['--stamina']: "#b86b0d",
+    ['--mana']: "#124b8b",
+    ['--health-point']: "#921a1a",
+    ['--health']: "#138241",
+
+    ['--health-bar']: "#6fde75",
+    ['--temp-health-bar']: "#ccac7d",
+    ['--stamina-bar']: "#e1d676",
+    ['--mana-bar']: "#81a3e7",
+
+    ['--crit']: "#0e8b1e",
+    ['--crit-background']: "#4f9f5c",
+    ['--fail']: "#b10000",
+    ['--fail-background']: "#914a4a",
+
+    // NPC Sheet
+    ['--npc-main']: "#1f268d",
+    ['--npc-main-light']: "#687eaf",
+    ['--npc-main-lighter']: "#6876a7",
+    ['--npc-main-dark']: "#0e1250",
+    ['--npc-secondary']: "#c0c0c0",
+    ['--npc-secondary-light']: "#dfdfdf",
+    ['--npc-secondary-light-alpha']: "#dfdfdfcc",
+    ['--npc-secondary-dark']: "#646464",
+    ['--npc-secondary-darker']: "#262626",
+    ['--npc-text-color-1']: "#ffffff",
+    ['--npc-text-color-2']: "#000000",
+    ['--npc-table-1']: "#353a81",
+    ['--npc-table-2']: "#030b87",
+    ['--npc-header-image-color']: "#2442c9a3",
+    ['--npc-sidetab-image-color']: "#2442c9a3",
+
+    // PC Sheet
+    ['--pc-main']: "#5d178b",
+    ['--pc-main-light']: "#534d69",
+    ['--pc-main-lighter']: "#786188",
+    ['--pc-main-dark']: "#2b0e50",
+    ['--pc-secondary']: "#c0c0c0",
+    ['--pc-secondary-light']: "#dfdfdf",
+    ['--pc-secondary-light-alpha']: "#dfdfdfcc",
+    ['--pc-secondary-dark']: "#646464",
+    ['--pc-secondary-darker']: "#262626",
+    ['--pc-text-color-1']: "#ffffff",
+    ['--pc-text-color-2']: "#000000",
+    ['--pc-table-1']: "#573085",
+    ['--pc-table-2']: "#4e008f",
+    ['--pc-header-image-color']: "#44116ba3",
+    ['--pc-header-gradinet-1']: "#1a0335cc",
+    ['--pc-header-gradinet-2']: "#4c0085cc",
+    ['--pc-sidetab-image-color']: "#431169a3",
+    ['--pc-unique-item-color']: "#ac45d5a6",
+
+    // Storage Sheet
+    ['--storage-main']: "#2a8d16",
+    ['--storage-main-light']: "#82b861",
+    ['--storage-main-lighter']: "#adc299",
+    ['--storage-main-dark']: "#0f4e0e",
+    ['--storage-secondary']: "#c0c0c0",
+    ['--storage-secondary-light']: "#dfdfdf",
+    ['--storage-secondary-light-alpha']: "#dfdfdfcc",
+    ['--storage-secondary-dark']: "#646464",
+    ['--storage-secondary-darker']: "#262626",
+    ['--storage-text-color-1']: "#ffffff",
+    ['--storage-text-color-2']: "#000000",
+    ['--storage-table-1']: "#2e6926",
+    ['--storage-table-2']: "#194805",
+    ['--storage-header-image-color']: "#3c8316a3",
+    ['--storage-sidetab-image-color']: "#3c8316a3",
+
+    // Markers
+    ['--mig']: "#d80808",
+    ['--agi']: "#d1b308",
+    ['--cha']: "#08b616",
+    ['--int']: "#0c79df",
+    ['--att']: "#a85bff",
+    ['--mar']: "#e4a734",
+    ['--spe']: "#1ed191",
+    ['--prime']: "#ad03b3",
+    ['--default-damage']: "#7b0505",
+    ['--default-healing']: "#01830c",
+    ['--bludgeoning']: "#080808",
+    ['--piercing']: "#080808",
+    ['--slashing']: "#080808",
+    ['--corrosion']: "#6f440f",
+    ['--cold']: "#083b85",
+    ['--fire']: "#b54900",
+    ['--lightning']: "#0e6559",
+    ['--poison']: "#63751d",
+    ['--radiant']: "#b19509",
+    ['--psychic']: "#ab00a6",
+    ['--umbral']: "#2b093d",
+    ['--true']: "#7b0505",
+    ['--heal']: "#01830c",
+    ['--temporary']: "#737373",
   }
 }
 
@@ -179,6 +306,7 @@ export class ColorSetting extends FormApplication {
       selected = this._getColor(selectedKey);
     }
     return {
+      canModify: !["default", "color"].includes(selectedKey), 
       choices: this._getColorChoices(),
       selectedKey: selectedKey,
       selected: this._groupColors(selected),
@@ -252,7 +380,7 @@ export class ColorSetting extends FormApplication {
   async _createNewColor(event, html) {
     event.preventDefault();
     const newColorKey = html.find('.new-color-selector')[0].value;
-    if (newColorKey && newColorKey !== "default") {
+    if (newColorKey && newColorKey !== "default" && newColorKey !== "color") {
       const colorPalette = game.settings.get("dc20rpg", "colorPaletteStore");
       const dft = this._getColor("default");
       colorPalette[newColorKey] = dft;

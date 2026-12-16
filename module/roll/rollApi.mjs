@@ -213,6 +213,7 @@ export class DC20Roll {
     }
 
     // 9. Return core roll
+    if (!rolls.core && actor.heldAction.isHeld) return true; 
     return rolls.core;
   } 
 

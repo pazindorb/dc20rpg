@@ -909,7 +909,8 @@ export class DC20ChatMessage extends ChatMessage {
     const saveDC = actor.system.saveDC.value;
     const extras = {
       ...status,
-      actorId: actor.id, // TODO: Should replace with target hash?
+      actorId: actor.id,
+      actorHash: actor.targetHash,
       against: Math.max(saveDC.spell, saveDC.martial)
     }
     if (this.system.sustain) extras.sustain = this.#sustainExtras(actor);

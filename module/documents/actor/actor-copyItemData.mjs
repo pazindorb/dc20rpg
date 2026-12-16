@@ -217,7 +217,6 @@ function _properties(items, actor) {
 function _equipment(items, actor) {
 	let lackShieldTraining = false;
 	let lackArmorTraining = false;
-	let shieldWielded = 0;
 
 	// Collect Equipment Data
 	for (const item of items) {
@@ -228,7 +227,6 @@ function _equipment(items, actor) {
 		}
 		if (["shield"].includes(type)) { 
 			if (!combatTraining) lackShieldTraining = true;
-			shieldWielded++;
 		}
 	}
 
@@ -244,11 +242,6 @@ function _equipment(items, actor) {
 		actor.system.dynamicRollModifier.onYou.attack.push('"value": 1, "type": "dis", "label": "You lack Combat Training in equipped Armor"');
 		actor.system.dynamicRollModifier.onYou.checks.mar.push('"value": 1, "type": "dis", "label": "You lack Combat Training in equipped Armor"');
 		actor.system.dynamicRollModifier.onYou.checks.spe.push('"value": 1, "type": "dis", "label": "You lack Combat Training in equipped Armor"');
-	}
-
-	// Wielding Two Shields makes player ignore flanking - TODO: Check if this rule still exist
-	if (shieldWielded >= 2) {
-		actor.system.globalModifier.ignore.flanking = true;
 	}
 }
 

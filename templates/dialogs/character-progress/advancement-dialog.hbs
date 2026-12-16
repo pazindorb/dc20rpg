@@ -217,6 +217,14 @@
           {{#if advancement.customTitle}}{{advancement.customTitle}}{{else}}{{localize "dc20rpg.dialog.advancement.features"}}{{/if}}
         </div>
         {{#if advancement.mustChoose}}
+        {{#if advancement.negativePoints}} 
+        <div class="scaling-value-row margin-bottom-5 red-box">
+          <label style="color: #b97900"><b>{{localize "dc20rpg.dialog.advancement.negativePoints"}}</b></label>
+          <div class="progress">
+            <span><b>{{advancement.negativePoints}}</b></span>
+          </div>
+        </div>
+        {{/if}}
         <div class="scaling-value-row margin-bottom-5 red-box">
           <label><b>{{localize "dc20rpg.dialog.advancement.pointsLeft"}}</b></label>
           <div class="progress">

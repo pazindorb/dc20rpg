@@ -254,6 +254,9 @@ export function shuffleArray(array) {
   }
 }
 
-export function getColorByKey(key) {
-  return `var(--${key})`;
+export function getColorByKey(key, element = document.documentElement) {
+  const property = `--${key}`;
+  const value = getComputedStyle(element).getPropertyValue(property).trim();
+
+  return value ? `var(${property}) ` : "";
 }

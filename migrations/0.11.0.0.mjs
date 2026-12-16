@@ -1,18 +1,9 @@
 export async function runMigration(migrateModules) {
   await DC20.migration.refreshSkillStoreWithDefault();
+  await DC20.migration.resetColorPalette();
 
   await _migrateActors(migrateModules);
   await _migrateItems(migrateModules);
-
-  // TODO: MIGRATE COLOR PALETTE DEFAULT:
-  // --npc-table-1: #353a81;
-  // --npc-table-2: #030b87;
-  // --npc-main-light: #687eaf;
-  // --pc-table-2: #4e008f;
-  // (can be done with 
-  // await game.settings.set("dc20rpg", "colorPaletteStore", null);
-  // await game.settings.set("dc20rpg", "colorPaletteStore", defaultColorPalette());
-  //)
 }
 
 // ======================= ACTOR =======================
@@ -44,11 +35,9 @@ async function _migrateActors(migrateModules) {
 
 async function _migrateActor(actor) {
   await actor.skillAndLanguage.refreshAll();
+  await actor.prepareBasicActions();
   await _migrateMaxHp(actor);
   await _migrateSize(actor);
-
-  // TODO: Update basic actions
-  // TODO: delete spend sp on ap enhancements item
 
   for (const effect of actor.effects) {
     await _updateEffect(effect);
@@ -154,5 +143,5 @@ async function _updateEffect(effect) {
       hasChanges = true;
     }
   }
-  // if (hasChanges) await effect.update({["system.changes"]: changes})
+  if (hasChanges) await effect.update({["system.changes"]: changes})
 }

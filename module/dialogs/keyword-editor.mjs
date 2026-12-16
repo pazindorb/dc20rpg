@@ -1,6 +1,5 @@
 import { DC20Dialog } from "./dc20Dialog.mjs";
 
-// TODO - fix and move to appv2
 class KeywordEditor extends DC20Dialog {
 
   constructor(actor, options) {

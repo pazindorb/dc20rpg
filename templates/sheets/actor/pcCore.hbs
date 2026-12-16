@@ -18,16 +18,16 @@
         <a class="menu-button first" data-action="basicRoll"><i class="fa-solid fa-dice margin-right-5"></i><span>{{localize "dc20rpg.sheet.basicRoll"}}</span></a>
         
         <div class="menu-value">
-          <a data-action="roll" data-key="mar" data-type="check" data-tooltip="{{localize "dc20rpg.rollType.marCheck"}}">
+          <a data-action="roll" data-key="mar" data-type="check" style="color: {{color-by-key "mar"}};" data-tooltip="{{localize "dc20rpg.rollType.marCheck"}}">
             <i class="margin-left-5 fa-solid fa-hand-fist"></i>({{numberFormat system.attackMod.value.martial decimals=0 sign=true}})
           </a>
-          <a data-action="roll" data-key="att" data-type="check" data-tooltip="{{localize "dc20rpg.rollType.attCheck"}}">
+          <a data-action="roll" data-key="att" data-type="check" style="color: {{color-by-key "att"}};" data-tooltip="{{localize "dc20rpg.rollType.attCheck"}}">
             <i class="margin-left-5 fa-solid fa-sword"></i>({{numberFormat system.attackMod.value.martial decimals=0 sign=true}})
           </a>
           {{#ifCond system.attackMod.value.martial '!==' system.attackMod.value.spell}}
           <a class="fa-solid fa-circle-question" data-tooltip="{{localize "dc20rpg.sheet.checkSave.martialAttack"}} {{system.attackMod.value.martial}} / {{localize "dc20rpg.sheet.checkSave.spellAttack"}} {{system.attackMod.value.spell}}"></a>
           {{/ifCond}}
-          <a data-action="roll" data-key="spe" data-type="check" data-tooltip="{{localize "dc20rpg.rollType.speCheck"}}">
+          <a data-action="roll" data-key="spe" style="color: {{color-by-key "spe"}};" data-type="check" data-tooltip="{{localize "dc20rpg.rollType.speCheck"}}">
             <i class="margin-left-5 fa-solid fa-book-sparkles"></i>({{numberFormat system.attackMod.value.martial decimals=0 sign=true}})
           </a>
         </div>

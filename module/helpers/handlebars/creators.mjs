@@ -563,7 +563,9 @@ function _defense(attack) {
 }
 
 function _check(check) {
-  return _descriptionIcon(`<p>${getLabelFromKey(check.checkKey, CONFIG.DC20RPG.ROLL_KEYS.allChecks)}</p>`, _checkIcon(check.checkKey));
+  const description = `<p>${getLabelFromKey(check.checkKey, CONFIG.DC20RPG.ROLL_KEYS.allChecks)}</p>`
+  const style = `style="color: ${getColorByKey(check.checkKey)}"`;
+  return _descriptionIcon(description, _checkIcon(check.checkKey), {iconStyle: style});
 }
 
 function _vsDC(check) {

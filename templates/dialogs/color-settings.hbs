@@ -18,10 +18,10 @@
       <div class="right-part-row">
         <input class="new-color-selector"/>
         <a class="add-new fa-lg fa-solid fa-square-plus margin-left-5" title="{{localize "dc20rpg.dialog.settings.addNewTitle"}}"></a>
-        {{#ifCond selectedKey '!==' "default"}}
+        {{#if canModify}}
         <a class="export fa-solid fa-file-export margin-left-5" title="{{localize "dc20rpg.dialog.settings.exportSetting"}}"></a>
         <a class="import fa-solid fa-file-import margin-left-5" title="{{localize "dc20rpg.dialog.settings.importSetting"}}"></a>
-        {{/ifCond}}
+        {{/if}}
         <a class="live-refresh {{#if liveRefresh}}refresh-on{{/if}} fa-solid fa-rotate-right margin-left-5" title="{{localize "dc20rpg.dialog.settings.liveRefresh"}}"></a>
       </div>
     </div>
@@ -32,9 +32,9 @@
       <div class="right-part-row">
         <span class="big">{{selectedKey}}</span>
         {{!-- Button to remove/import/export --}}
-        {{#ifCond selectedKey '!==' "default"}}
+        {{#if canModify}}
           <a class="remove-selected fa-lg fa-solid fa-square-minus margin-left-5" data-key="{{selectedKey}}" title="{{localize "dc20rpg.dialog.settings.removeSelected"}}"></a>
-        {{/ifCond}}
+        {{/if}}
       </div>
     </div>
 
@@ -54,7 +54,7 @@
         {{#each selected.core as |color key|}} 
         <div class="row margin-top-3">
           <span>{{key}}</span>
-          <color-picker class="update-color-value" {{#ifCond @root.selectedKey '===' "default"}}disabled{{/ifCond}} data-key="{{key}}" value="{{color}}" placeholder="#ffffff"></color-picker>
+          <color-picker class="update-color-value" {{#unless canModify}}disabled{{/unless}} data-key="{{key}}" value="{{color}}" placeholder="#ffffff"></color-picker>
         </div>
         {{/each}}
       </div>
@@ -63,7 +63,7 @@
         {{#each selected.pc as |color key|}} 
         <div class="row margin-top-3">
           <span>{{key}}</span>
-          <color-picker class="update-color-value" {{#ifCond @root.selectedKey '===' "default"}}disabled{{/ifCond}} data-key="{{key}}" value="{{color}}" placeholder="#ffffff"></color-picker>
+          <color-picker class="update-color-value" {{#unless canModify}}disabled{{/unless}} data-key="{{key}}" value="{{color}}" placeholder="#ffffff"></color-picker>
         </div>
         {{/each}}
       </div>
@@ -72,7 +72,7 @@
         {{#each selected.npc as |color key|}} 
         <div class="row margin-top-3">
           <span>{{key}}</span>
-          <color-picker class="update-color-value" {{#ifCond @root.selectedKey '===' "default"}}disabled{{/ifCond}} data-key="{{key}}" value="{{color}}" placeholder="#ffffff"></color-picker>
+          <color-picker class="update-color-value" {{#unless canModify}}disabled{{/unless}} data-key="{{key}}" value="{{color}}" placeholder="#ffffff"></color-picker>
         </div>
         {{/each}}
       </div>
@@ -81,7 +81,7 @@
         {{#each selected.storage as |color key|}} 
         <div class="row margin-top-3">
           <span>{{key}}</span>
-          <color-picker class="update-color-value" {{#ifCond @root.selectedKey '===' "default"}}disabled{{/ifCond}} data-key="{{key}}" value="{{color}}" placeholder="#ffffff"></color-picker>
+          <color-picker class="update-color-value" {{#unless canModify}}disabled{{/unless}} data-key="{{key}}" value="{{color}}" placeholder="#ffffff"></color-picker>
         </div>
         {{/each}}
       </div>
@@ -90,7 +90,7 @@
         {{#each selected.other as |color key|}} 
         <div class="row margin-top-3">
           <span>{{key}}</span>
-          <color-picker class="update-color-value" {{#ifCond @root.selectedKey '===' "default"}}disabled{{/ifCond}} data-key="{{key}}" value="{{color}}" placeholder="#ffffff"></color-picker>
+          <color-picker class="update-color-value" {{#unless canModify}}disabled{{/unless}} data-key="{{key}}" value="{{color}}" placeholder="#ffffff"></color-picker>
         </div>
         {{/each}}
       </div>

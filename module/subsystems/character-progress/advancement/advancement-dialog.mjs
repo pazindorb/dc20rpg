@@ -225,8 +225,17 @@ export class ActorAdvancement extends Dialog {
       const choosen = Object.fromEntries(Object.entries(advancement.items).filter(([key, item]) => item.selected));
       
       let pointsSpend = 0; 
-      Object.values(choosen).forEach(item => pointsSpend += item.pointValue);
+      let negativePoints = 0;
+      Object.values(choosen).forEach(item => {
+        pointsSpend += item.pointValue;
+        if (item.pointValue < 0) negativePoints += item.pointValue;
+      });
       advancement.pointsLeft = advancement.pointAmount - pointsSpend;
+
+      if (advancement.parentItem.type === "ancestry" && negativePoints < -2) {
+        advancement.negativePoints = negativePoints;
+      }
+      else advancement.negativePoints = 0;
     }
     advancement.removableItemsAdded = removableItemsAdded;
     return advancement;
