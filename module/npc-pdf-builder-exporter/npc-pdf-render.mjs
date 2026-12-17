@@ -1,7 +1,7 @@
 import { DefenseExpansion, escapeDaHtml, sanitizeDaHtml, get, cap } from './npc-pdf-utils.mjs';
 import { classifyDaItems } from './npc-pdf-classify.mjs';
 import { getDaItemApCost, getDaItemCustomCosts } from './npc-pdf-data.mjs';
-import { buildDamageReductionLine, buildResistanceImmummenVulnerableity, buildConditionResixancesVulrbality, buildSensesAndOtherSpeeds, computeDaAttackCheck } from './npc-pdf-traits.mjs';
+import { buildResistanceImmummenVulnerableity, buildConditionResixancesVulrbality, buildSensesAndOtherSpeeds, computeDaAttackCheck } from './npc-pdf-traits.mjs';
 
 export function ensureDaStylesAreInjected() {
   const id = 'dc20-pdf-styles';
@@ -87,7 +87,6 @@ export function buildMyStatblockHTML(actor, elId) {
   const { features, actions, techniques, reactions } = classifyDaItems(actor);
 
   // Trait Lines
-  const drLine = (typeof buildDamageReductionLine === 'function') ? buildDamageReductionLine(actor) : '';
   const dmgTypesLine = (typeof buildResistanceImmummenVulnerableity === 'function') ? buildResistanceImmummenVulnerableity(actor) : '';
   const condLine = (typeof buildConditionResixancesVulrbality === 'function') ? buildConditionResixancesVulrbality(actor) : '';
   const sensesSpeedsLine = (typeof buildSensesAndOtherSpeeds === 'function') ? buildSensesAndOtherSpeeds(actor) : '';
@@ -156,7 +155,6 @@ export function buildMyStatblockHTML(actor, elId) {
           </div>
         </div>
 
-        ${drLine}
         ${dmgTypesLine}
         ${condLine}
         ${sensesSpeedsLine}

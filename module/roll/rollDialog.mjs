@@ -126,7 +126,8 @@ export class RollDialog extends DC20Dialog {
       this.itemRoll = false;
       this.sheetRollData = sheetRollDataFrom(data, this.actor);
       this.updateObject = this.actor;
-      if (data.type !== "save") this.checkKey = data.checkKey;
+      if (data.type === "save") this.saveKey = data.checkKey;
+      else this.checkKey = data.checkKey;
     }
     this.quickRoll = !!options.quickRoll;
     this.messageMode = options.messageMode || options.rollMode || game.settings.get("core", "messageMode");
@@ -408,8 +409,9 @@ export class RollDialog extends DC20Dialog {
   }
 
   _prepareHelpDice(context) {
-    if (!this.checkKey) return;
-    const collected = this.actor.help.getHelpForCheck(this.checkKey);
+    let collected = [];
+    if (this.saveKey)   collected = this.actor.help.getHelpForCheck(this.saveKey, true);
+    if (this.checkKey)  collected = this.actor.help.getHelpForCheck(this.checkKey, false);
     if (collected.length === 0) return;
 
     const activeSources = new Set();
@@ -421,7 +423,9 @@ export class RollDialog extends DC20Dialog {
 
       const activationSource = this.activeHelp[help.key];
       if (activationSource) {
-        activeSources.add(activationSource);
+        if (!help.ignoreOnePerSourceLimit) {
+          activeSources.add(activationSource);
+        }
         help.active = true;
         helpDiceFormula += ` + ${help.formula}`;
       }
@@ -497,6 +501,8 @@ export class RollDialog extends DC20Dialog {
     
     const preventClose = roll === undefined && !this.quickRoll;
     if (preventClose) return this.render();
+
+    Object.keys(this.activeHelp).forEach(key => this.actor.help.clear(key));
     this.promiseResolve(roll);
     this.close();
   }

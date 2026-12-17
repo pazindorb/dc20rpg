@@ -32,52 +32,39 @@ export function buildResistanceImmummenVulnerableity(actor) {
   const immunities = [];
   const resistances = [];
   const vulnerabilities = [];
+  const limited = [];
 
   for (const k of Object.keys(dts)) {
     const row = dts[k] || {};
     const typeName = cap(k);
 
     const isImmune = !!row.immune;
-
-    // Resistance fields
-    const resBool = !!row.resistance;
-    const resVal = Number(row.resist ?? row.value ?? row.amount ?? row.resistanceValue ?? 0) || 0;
-    const vulBool = (row.vulnerability === true || row.vulnerable === true);
-    const vulVal = (() => {
-      if (typeof row.vulnerable === 'number' || typeof row.vulnerable === 'string') return Number(row.vulnerable) || 0;
-      if (typeof row.vulnerability === 'number' || typeof row.vulnerability === 'string') return Number(row.vulnerability) || 0;
-      return 0;
-    })();
+    const isResistant = row.resistance && !row.vulnerable;
+    const isVulnerable = !row.resistance && row.vulnerable;
+    const isLimited = row.limited && !isResistant;
 
     if (isImmune) {
       immunities.push(`${typeName} (Immune)`);
       continue;
     }
 
-    // Resistance formatting
-    if (resBool || resVal > 0) {
-      const parts = [];
-      if (resVal > 0) parts.push(`${typeName} Resistance (${resVal})`);
-      if (resBool) parts.push(`${resVal > 0 ? '+ ' : ''}(Half)`);
-      if (parts.length === 2) resistances.push(`${parts[0]} ${parts[1]}`);
-      else if (resVal > 0) resistances.push(parts[0]);
-      else resistances.push(`${typeName} (Half)`);
+    if (isLimited) {
+      limited.push(`${typeName} (Limited)`);
     }
 
-    // Vulnerability formatting
-    if (vulBool || vulVal > 0) {
-      const parts = [];
-      if (vulVal > 0) parts.push(`${typeName} Vulnerable (${vulVal})`);
-      if (vulBool) parts.push(`${vulVal > 0 ? '+ ' : ''}(Half)`);
-      if (parts.length === 2) vulnerabilities.push(`${parts[0]} ${parts[1]}`);
-      else if (vulVal > 0) vulnerabilities.push(parts[0]);
-      else vulnerabilities.push(`${typeName} (Half)`);
+    if (isVulnerable) {
+      vulnerabilities.push(typeName)
+    }
+
+    if (isResistant) {
+      resistances.push(typeName)
     }
   }
 
   const left = []
     .concat(immunities.length ? [immunities.join(', ')] : [])
     .concat(resistances.length ? [resistances.join(', ')] : [])
+    .concat(limited.length ? [limited.join(', ')] : [])
     .join(' • ') || 'None';
   const right = vulnerabilities.length ? vulnerabilities.join(', ') : 'None';
 
@@ -138,29 +125,4 @@ export function buildSensesAndOtherSpeeds(actor) {
   const otherStr = spdParts.length ? spdParts.join(', ') : 'None';
 
   return `<div class="trait"><b>Senses:</b> ${escapeDaHtml(sensesStr)} | <b>Other Speeds:</b> ${escapeDaHtml(otherStr)}</div>`;
-}
-
-// Damage Reduction
-export function buildDamageReductionLine(actor) {
-  return "";
-  const drRoot = get(actor, 'system.damageReduction', {}) || {};
-  const order = ['pdr', 'mdr', 'edr'];
-  const keys = [
-    ...order.filter(k => drRoot[k] != null),
-    ...Object.keys(drRoot).filter(k => !order.includes(k))
-  ];
-
-  const acronymMap = { pdr: 'PDR', mdr: 'MDR', edr: 'EDR' };
-  const active = [];
-  for (const k of keys) {
-    const row = drRoot[k];
-    if (!row || typeof row !== 'object') continue;
-    const isActive = row.active === true || row.value === true;
-    if (!isActive) continue;
-    const name = acronymMap[k] || String(k).toUpperCase();
-    active.push(`${name} Active`);
-  }
-
-  if (!active.length) return '';
-  return `<div class="trait"><b>Damage Reduction:</b> ${escapeDaHtml(active.join(' • '))}</div>`;
 }

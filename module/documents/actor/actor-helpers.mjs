@@ -951,7 +951,7 @@ function _enrichSpecialActions(actor) {
     getDice: (key) => _getDice(key, actor),
     prepare: async (helpData) => await _prepareHelp(actor, helpData),
     clear: async (key, duration) => await _clearHelp(actor, key, duration),
-    getHelpForCheck: (check) => _getHelpForCheck(actor, check)
+    getHelpForCheck: (check, save=false) => _getHelpForCheck(actor, check, save)
   }
 }
 
@@ -959,21 +959,36 @@ function _enrichSpecialActions(actor) {
 //           HELP ACTION           =
 //==================================
 async function _grantDice(actor, helpData={}, targets) {
-  if (!targets)  targets = [...game.user.targets];
-  if (targets.length === 0) {
+  if (!_hasTargets(targets)) targets = [...game.user.targets];
+  if (!_hasTargets(targets)) targets = await PDE.TokenSelector.open();
+  if (!_hasTargets(targets)) {
     ui.notifications.warn("You need to choose the target that you want to help.")
     return;
   }
 
-  const check = await SimplePopup.select("Select Check you want to help with", CONFIG.DC20RPG.ROLL_KEYS.allChecks);
-  if (!check) return;
+  const options = _addSaves({...CONFIG.DC20RPG.ROLL_KEYS.allChecks});
+  const selected = await SimplePopup.select("Select Check you want to help with", options);
+  if (!selected) return;
 
+  const [check, save] = selected.split("#");
   helpData.helper = actor;
   helpData.check = check;
+  helpData.save = !!save;
   for (const token of targets) {
     const target = token.actor;
     await target.help.prepare(helpData);
   }
+}
+
+function _addSaves(options) {
+  for (const [key, label] of Object.entries(CONFIG.DC20RPG.ROLL_KEYS.saveTypes)) {
+    options[`${key}#save`] = label;
+  }
+  return options;
+}
+
+function _hasTargets(targets) {
+  return targets && targets.length !== 0;
 }
 
 async function _prepareHelp(actor, helpData={}) {
@@ -981,16 +996,19 @@ async function _prepareHelp(actor, helpData={}) {
   if (!dice) return;
 
   const formula = `d${dice}`;
+  const save = helpData.save || false;
   const duration = helpData.duration || "round";
   const check = helpData.check;
   const icon = `fa-dice-d${dice}`;
   const helpObject = {
+    save: save,
     check: check,
     formula: formula,
     value: dice,
     duration: duration,
     icon: icon,
-    tooltip: _helpDiceTooltip(formula, check, duration, helpData.helper),
+    tooltip: _helpDiceTooltip(formula, check, duration, helpData.helper, save),
+    ignoreOnePerSourceLimit: !!helpData.ignoreOnePerSourceLimit
   }
   if (helpData.helper) helpObject.source = helpData.helper.uuid;
 
@@ -1034,9 +1052,9 @@ function _hasDice(key, actor) {
   return !!_getDice(key, actor);
 }
 
-function _getHelpForCheck(actor, check) {
+function _getHelpForCheck(actor, check, save) {
   return Object.entries(actor.system.help.active)
-          .filter(([key, dice]) => dice.check === check)
+          .filter(([key, dice]) => dice.check === check && dice.save == save)
           .map(([key, dice]) => {
             dice.key = key;
             return dice;
@@ -1054,10 +1072,11 @@ async function _clearHelp(actor, key, duration="round") {
   }
 }
 
-function _helpDiceTooltip(formula, check, time, helper) {
+function _helpDiceTooltip(formula, check, time, helper, isSave) {
+  const title = isSave ? CONFIG.DC20RPG.ROLL_KEYS.saveTypes[check] : CONFIG.DC20RPG.ROLL_KEYS.allChecks[check];
   const header = `${game.i18n.localize("dc20rpg.sheet.help.helpDice")} (${formula})`
   const duration = `<i class='fa-solid fa-stopwatch'></i> ${game.i18n.localize("dc20rpg.sheet.help.duration")}: ${game.i18n.localize(`dc20rpg.help.${time}`)}`;
-  const roll = `<i class="fa-solid fa-dice"></i> ${game.i18n.localize("dc20rpg.sheet.help.check")}: ${CONFIG.DC20RPG.ROLL_KEYS.allChecks[check]}`;
+  const roll = `<i class="fa-solid fa-dice"></i> ${game.i18n.localize("dc20rpg.sheet.help.check")}: ${title}`;
   const source = `<i class="fa-solid fa-handshake-angle"></i> ${game.i18n.localize("dc20rpg.sheet.help.source")}: ${helper?.name || "???"}`
   return `<h4 class='margin-top-5'>${header}</h4> <div class='middle-section'><p>${roll}</p><p>${duration}</p><p>${source}</p></div><hr/>${game.i18n.localize("dc20rpg.sheet.help.tip")}`;
 } 

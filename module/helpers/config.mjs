@@ -1563,6 +1563,7 @@ DC20RPG.SYSTEM_CONSTANTS.JOURNAL_UUID.basicActionItems = {
   taunt: "Compendium.dc20rpg.system-items.Item.mvAPxXcDZlQzjamb",
   comboAction: "Compendium.dc20rpg.system-items.Item.E99zpR06fQMU00eg",
   attackOfOpportunity: "Compendium.dc20rpg.system-items.Item.1OVlkg9k0CcbBXYj",
+  catchingAFallingCreature: "Compendium.dc20rpg.system-items.Item.9J1RstAjLQl5dEiJ",
   spellDuel: "Compendium.dc20rpg.system-items.Item.fzPWHzvBu1EWJ7Fr"
 }
 
@@ -1674,6 +1675,7 @@ DC20RPG.MONSTERS.BASE_TRAITS_COST = {
   adModifier: 1,
   damageVulnerability: -2,
   damageResistance: 2,
+  damageLimited: 1,
   damageImmunity: 4,
   conditionResistance: 1,
   conditionVulnerability: -1,

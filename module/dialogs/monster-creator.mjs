@@ -297,6 +297,9 @@ export class MonsterCreatorDialog extends DC20Dialog {
       if (baseTraits.damageResistance[key]) updateData.system.damageReduction.damageTypes[key].resistance = true;
       else if (this.actor) baseTraits.damageResistance[key] = new foundry.data.operators.ForcedDeletion();
 
+      if (baseTraits.damageLimited[key]) updateData.system.damageReduction.damageTypes[key].limited = true;
+      else if (this.actor) baseTraits.damageLimited[key] = new foundry.data.operators.ForcedDeletion();
+
       if (baseTraits.damageImmunity[key]) updateData.system.damageReduction.damageTypes[key].immune = true;
       else if (this.actor) baseTraits.damageImmunity[key] = new foundry.data.operators.ForcedDeletion();
     }
@@ -389,6 +392,7 @@ export class MonsterCreatorDialog extends DC20Dialog {
     for (const [key, value] of Object.entries(this.actor.system.damageReduction.damageTypes)) {
       if (value.vulnerability) basicTraits.damageVulnerability[key] = value.label;
       if (value.resistance) basicTraits.damageResistance[key] = value.label;
+      if (value.limited) basicTraits.damageLimited[key] = value.label;
       if (value.immune) basicTraits.damageImmunity[key] = value.label;
     }
 
@@ -523,17 +527,17 @@ const CLEAN_UPDATE_DATA = {
   system: {
     damageReduction: {
       damageTypes: {
-        corrosion: {vulnerability: false, resistance: false, immune: false},
-        cold: {vulnerability: false, resistance: false, immune: false},
-        fire: {vulnerability: false, resistance: false, immune: false},
-        lightning: {vulnerability: false, resistance: false, immune: false},
-        poison: {vulnerability: false, resistance: false, immune: false},
-        radiant: {vulnerability: false, resistance: false, immune: false},
-        psychic: {vulnerability: false, resistance: false, immune: false},
-        umbral: {vulnerability: false, resistance: false, immune: false},
-        piercing: {vulnerability: false, resistance: false, immune: false},
-        slashing: {vulnerability: false, resistance: false, immune: false},
-        bludgeoning: {vulnerability: false, resistance: false, immune: false},
+        corrosion: {vulnerability: false, resistance: false, immune: false, limited: false},
+        cold: {vulnerability: false, resistance: false, immune: false, limited: false},
+        fire: {vulnerability: false, resistance: false, immune: false, limited: false},
+        lightning: {vulnerability: false, resistance: false, immune: false, limited: false},
+        poison: {vulnerability: false, resistance: false, immune: false, limited: false},
+        radiant: {vulnerability: false, resistance: false, immune: false, limited: false},
+        psychic: {vulnerability: false, resistance: false, immune: false, limited: false},
+        umbral: {vulnerability: false, resistance: false, immune: false, limited: false},
+        piercing: {vulnerability: false, resistance: false, immune: false, limited: false},
+        slashing: {vulnerability: false, resistance: false, immune: false, limited: false},
+        bludgeoning: {vulnerability: false, resistance: false, immune: false, limited: false},
       },
     },
     statusResistances: {
@@ -600,6 +604,7 @@ const DEFAULT_BASIC_TRAITS = {
   adModifier: 0,
   damageVulnerability: {},
   damageResistance: {},
+  damageLimited: {},
   damageImmunity: {},
   conditionResistance: {},
   conditionVulnerability: {},

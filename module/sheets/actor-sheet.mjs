@@ -20,6 +20,7 @@ import { createMixAncestryDialog } from "../dialogs/mix-ancestry.mjs";
 import { openItemCreator } from "../dialogs/item-creator.mjs";
 import { getActorsForUser, userSelector } from "../helpers/users.mjs";
 import { createTransferDialog } from "../dialogs/transfer.mjs";
+import { openDaExportDialog } from "../npc-pdf-builder-exporter/npc-pdf-export.mjs";
 
 export class DC20RpgActorSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
   sheetFlags = {
@@ -167,6 +168,25 @@ export class DC20RpgActorSheet extends foundry.applications.api.HandlebarsApplic
   }
 
   // ================= CONTEXT MENU ===================
+  _getHeaderControls() {
+    return [
+      ...super._getHeaderControls(),
+      {
+        label: "DC20.PDF",
+        icon: "fa-solid fa-file-pdf",
+        visible: ["character", "npc", "companion"].includes(this.actor.type),
+        onClick: () => {
+          if (this.actor.type === "character") {
+            fillPdfFrom(this.actor);
+          }
+          else {
+            openDaExportDialog(this.actor);
+          }
+        }
+      }
+    ];
+  }
+
   _getContextMenuOptions() { 
     const options = [];
     // Equippment Slots
