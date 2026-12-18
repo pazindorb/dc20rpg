@@ -148,10 +148,7 @@ export function initDC20Config() {
   CONFIG.DC20RPG.languages = languages;
 
   // Prepare Attribute Checks and Saves
-  const saveTypes = {
-    phy: "Physical Save",
-    men: "Mental Save",
-  }
+  const saveTypes = {};
   const attributeChecks = {};
   Object.entries(CONFIG.DC20RPG.DROPDOWN_DATA.attributes).forEach(([key, label]) => {
     saveTypes[key] = `${label} Save`;

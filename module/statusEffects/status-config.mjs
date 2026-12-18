@@ -610,7 +610,7 @@ function _impaired() {
     },
     statuses: [],
     img: "systems/dc20rpg/images/statuses/impaired.svg",
-    description: "<p>You have DisADV <strong>X</strong> on Physical Checks.</p>"
+    description: "<p>You have DisADV <strong>X</strong> on Agility, Might, and Martial Checks.</p>"
   }
 }
 function _slowed() {
@@ -1234,7 +1234,7 @@ function _unconscious() {
             <p>Attacks made within 1 Space automatically Hit and are considered Critical Hits.</p>
         </li>
         <li>
-            <p>You automatically fail Physical Saves (except against Poisons and Diseases).</p>
+            <p>You automatically fail Might and Agility Saves (except against Poisons and Diseases).</p>
         </li>
     </ul>
     `

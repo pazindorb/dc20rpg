@@ -25,26 +25,6 @@
             {{#if editMode}}
               <a class="add-button" data-action="addSkill" data-type="skills" data-tooltip="{{localize "dc20rpg.sheet.skills.addSkill"}}"><i class="fa-solid fa-plus"></i><i class="fa-solid fa-square-s"></i></a>
             {{else}}
-              <a data-tooltip="{{localize "dc20rpg.rollType.phySave"}}" data-action="roll" data-type="save" data-key="phy">
-                <i class="fa-solid fa-shield-halved fa-duotone" style="
-                    --fa-primary-color: {{color-by-key "mig"}};
-                    --fa-secondary-color: {{color-by-key "agi"}};"></i>
-                <span class="margin-left-3">{{localize "dc20rpg.sheet.checkSave.phy"}}</span>
-              </a>
-            {{/if}}
-            {{/ifCond}}
-
-            {{!-- Attributes Config --}}
-            {{#ifCond sheetFlags.skillTab '===' "attributes"}}
-            {{#if editMode}}
-            
-            {{else}}
-              <a data-tooltip="{{localize "dc20rpg.rollType.phySave"}}" data-action="roll" data-type="save" data-key="phy">
-                <i class="fa-solid fa-shield-halved fa-duotone" style="
-                    --fa-primary-color: {{color-by-key "mig"}};
-                    --fa-secondary-color: {{color-by-key "agi"}};"></i>
-                <span class="margin-left-3">{{localize "dc20rpg.sheet.checkSave.phy"}}</span>
-              </a>
             {{/if}}
             {{/ifCond}}
 
@@ -84,26 +64,6 @@
             <span data-tooltip="{{localize "dc20rpg.sheet.core.languagePointsLeft"}}">L({{system.skillPoints.language.left}})</span>
           </div>
           {{else}}
-          {{#ifCond sheetFlags.skillTab '===' "attributes"}}
-          <div class="top-menu-buttons end">
-            <a data-tooltip="{{localize "dc20rpg.rollType.menSave"}}" data-action="roll" data-type="save" data-key="men">
-              <i class="fa-solid fa-shield-halved fa-duotone" style="
-                  --fa-primary-color: {{color-by-key "cha"}};
-                  --fa-secondary-color: {{color-by-key "int"}};"></i>
-              <span class="margin-left-3">{{localize "dc20rpg.sheet.checkSave.men"}}</span>
-            </a>
-          </div>
-          {{/ifCond}}
-          {{#ifCond sheetFlags.skillTab '===' "all"}}
-          <div class="top-menu-buttons end">
-            <a data-tooltip="{{localize "dc20rpg.rollType.menSave"}}" data-action="roll" data-type="save" data-key="men">
-              <i class="fa-solid fa-shield-halved fa-duotone" style="
-                  --fa-primary-color: {{color-by-key "cha"}};
-                  --fa-secondary-color: {{color-by-key "int"}};"></i>
-              <span class="margin-left-3">{{localize "dc20rpg.sheet.checkSave.men"}}</span>
-            </a>
-          </div>
-          {{/ifCond}}
           {{/if}}
         </div>
       </div>

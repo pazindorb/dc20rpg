@@ -70,8 +70,6 @@ function _attributes(data) {
 			data[`${key}Value`] = attribute.value;
 		}
 	}
-	if (data.special?.phySave) data.phySave = data.special.phySave;
-	if (data.special?.menSave) data.menSave = data.special.menSave;
 }
 
 function _details(data) {

@@ -254,6 +254,14 @@ export function registerGameSettings(settings) {
     type: Boolean
 	});
 
+  settings.register("dc20rpg", "spendApOutsideOfCombat", {
+    name: "Spend AP outside of combat",
+    scope: "world",
+    config: true,
+    default: false,
+    type: Boolean
+	});
+
   // ======================================
   // ==             OTHERS               ==
   // ======================================

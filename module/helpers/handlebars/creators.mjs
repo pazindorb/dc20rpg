@@ -584,16 +584,7 @@ function _save(saves) {
   }
 
   let style;
-  if (saves.length === 1) {
-    let keys = [];
-    if      (saves[0].saveKey === "phy") keys = ["mig", "agi"];
-    else if (saves[0].saveKey === "men") keys = ["cha", "int"];
-    else    keys = [saves[0].saveKey, saves[0].saveKey];
-
-    style = `style='text-shadow: none;
-    --fa-primary-color: ${getColorByKey(keys[0])};
-    --fa-secondary-color: ${getColorByKey(keys[1])};'`;
-  }
+  if (saves.length === 1) style = `style='color: ${getColorByKey(saves[0].saveKey)}'`;
   return _descriptionIcon(`<p>${description}</p>`, 'fa-shield-halved fa-duotone', {iconStyle: style}); 
 }
 
@@ -606,16 +597,7 @@ function _contest(contests) {
   }
 
   let style;
-  if (contests.length === 1) {
-    let keys = [];
-    if      (contests[0].contestedKey === "phy") keys = ["mig", "agi"];
-    else if (contests[0].contestedKey === "men") keys = ["cha", "int"];
-    else    keys = [contests[0].contestedKey, contests[0].contestedKey];
-
-    style = `style='text-shadow: none;
-    --fa-primary-color: ${getColorByKey(keys[0])};
-    --fa-secondary-color: ${getColorByKey(keys[1])};'`;
-  }
+  if (contests.length === 1) style = `style='color: ${getColorByKey(contests[0].contestedKey)}'`;
   return _descriptionIcon(`<p>${description}</p>`, 'fa-hand-back-fist fa-duotone', {iconStyle: style});
 }
 

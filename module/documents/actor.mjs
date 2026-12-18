@@ -103,8 +103,8 @@ export class DC20RpgActor extends Actor {
   }
 
   get myTurnActive() {
+    if (!this.inActiveCombat) return false;
     const activeCombat = game.combats.active;
-    if (!activeCombat?.started) return false;
 
     const myTurn = !!(activeCombat.activeCombatants.find(combatant => {
       if (this.token) return combatant.tokenId === this.token.id;
@@ -112,6 +112,12 @@ export class DC20RpgActor extends Actor {
     }));
     if (myTurn) return true;
     return false;
+  }
+
+  get inActiveCombat() {
+    const activeCombat = game.combats.active;
+    if (!activeCombat?.started) return false;
+    return this.inCombat;
   }
 
   /** @override */

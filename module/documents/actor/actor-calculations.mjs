@@ -125,16 +125,8 @@ function _masteryLimit(actor, expertise) {
 function _specialRollTypes(actor) {
 	const special = {};
 	const data = actor.system;
-
-	// Physical Save
-	const mig = data.attributes.mig;
-	const agi = data.attributes.agi;
-	special.phySave = Math.max(mig.save, agi.save);
-	
-	// Mental Save
 	const int = data.attributes.int;
 	const cha = data.attributes.cha;
-	special.menSave = Math.max(int.save, cha.save);
 
 	// Language Check
 	special.languageCheck = Math.max(int.check, cha.check);

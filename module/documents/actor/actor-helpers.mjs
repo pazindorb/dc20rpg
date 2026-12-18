@@ -120,6 +120,7 @@ async function _spendResource(amount, resource, actor, allowNegatives=false) {
   amount = parseInt(amount);
   if (amount === 0) return;
 
+  if (_skipApOutsideOfCombat(resource.key, actor)) return;
   if (!resource.isCustom) actor = actor.companionShareFor(resource.key);
   
   const current = resource.value;
@@ -152,6 +153,15 @@ function _canSpendResource(amount, resource, actor) {
     }
   }
   return true;
+}
+
+function _skipApOutsideOfCombat(key, actor) {
+  if (key !== "ap") return false;
+
+  const spendApOutsideOfCombat = game.settings.get("dc20rpg", "spendApOutsideOfCombat");
+  if (spendApOutsideOfCombat) return false;
+
+  return !actor.inActiveCombat;
 }
 
 //==================================

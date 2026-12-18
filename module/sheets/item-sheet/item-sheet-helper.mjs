@@ -75,7 +75,7 @@ export function rollTemplateSelect(selected, item) {
   const system = {};
   const saveRequest = {
     category: "save",
-    saveKey: "phy",
+    saveKey: "mig",
     contestedKey: "",
     dcCalculation: "spell",
     dc: 0,
@@ -83,7 +83,7 @@ export function rollTemplateSelect(selected, item) {
   };
   const contestRequest = {
     category: "contest",
-    saveKey: "phy",
+    saveKey: "mig",
     contestedKey: "",
     dcCalculation: "spell",
     dc: 0,

@@ -839,7 +839,7 @@ export class DC20ChatMessage extends ChatMessage {
     const key = isContest ? request.contestedKey : request.saveKey;
     const against = isContest ? this.winningRoll.total : request.dc;
     const options = {against: against, statuses: statuses};
-    const isSave = ["phy", "men", "mig", "agi", "int", "cha"].includes(key);
+    const isSave = ["mig", "agi", "int", "cha"].includes(key);
     const details = isSave ? DC20Roll.prepareSaveDetails(key, options) : DC20Roll.prepareCheckDetails(key, options);
 
     // If size should be respected (grapple, shove, etc) we need to add performer size to the roll details

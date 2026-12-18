@@ -252,25 +252,10 @@ function _getCheckPath(details, actor) {
       return `checks.${details.checkKey}`;
     case "attackCheck": return "attack";
     case "deathSave":   return "deathSave";
-    case "save":        return _getSavePath(details.checkKey, actor);
+    case "save":        return `saves.${details.checkKey}`;
     case "lang":        return _getLangPath(actor);
     case "skillCheck":  return _getSkillPath(actor, details.checkKey);
   }
-}
-
-function _getSavePath(saveKey, actor) {
-  const attributes = actor.system.attributes;
-  if (saveKey === "phy") {
-    const migSave = attributes.mig.save;
-    const agiSave = attributes.agi.save;
-    saveKey = migSave >= agiSave ? "mig" : "agi";
-  }
-  if (saveKey === "men") {
-    const intSave = attributes.int.save;
-    const chaSave = attributes.cha.save;
-    saveKey = intSave >= chaSave ? "int" : "cha";
-  }
-  return `saves.${saveKey}`;
 }
 
 function _getLangPath(actor) {
