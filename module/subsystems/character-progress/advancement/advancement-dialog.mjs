@@ -302,7 +302,7 @@ export class ActorAdvancement extends Dialog {
     this.collectingSuggestedItems = true;
     let type = advancement.addItemsOptions?.itemType || "feature";
     const preFilters = advancement.addItemsOptions.preFilters || "";
-    if (!type || type === "ancestry" || type === "talent") type = "feature";
+    if (!type || type === "ancestry" || type === "talent" || type === "epic") type = "feature";
     this.itemSuggestions = await collectItemsForType(type);
     this.currentAdvancement.filters = getDefaultItemFilters(preFilters);
     this.collectingSuggestedItems = false;
@@ -322,6 +322,9 @@ export class ActorAdvancement extends Dialog {
     const filters = this._collectCompendiumFilters();
     if (itemType === "talent") {
       filters.push({check: (item) => this._talentFilterMethod(item)})
+    }
+    if (itemType === "epic") {
+      filters.push({check: (item) => this._featureType(item, "epic") && this._minLevel(item, advancement.level)})
     }
     if (itemType === "ancestry") {
       filters.push({check: (item) => item.system.featureType === "ancestry"});
@@ -468,7 +471,7 @@ export class ActorAdvancement extends Dialog {
 
   _collectCompendiumFilters() {
     let type = this.currentAdvancement?.addItemsOptions?.itemType;
-    if (!type || type === "ancestry" || type === "talent") type = "feature";
+    if (!type || type === "ancestry" || type === "talent" || type === "epic") type = "feature";
     
     const filterObject = this.currentAdvancement.filters;
     if (!filterObject) return [];
@@ -528,7 +531,7 @@ export class ActorAdvancement extends Dialog {
     html.find('.open-compendium-browser').click(() => {
       const itemType = this.currentAdvancement.addItemsOptions.itemType;
       const preFilters = this.currentAdvancement.addItemsOptions.preFilters;
-      if (!itemType || itemType === "talent" || itemType === "ancestry") {
+      if (!itemType || itemType === "talent" || itemType === "ancestry" || itemType === "epic") {
         createItemBrowser("advancement", false, this, preFilters);
       }
       else {

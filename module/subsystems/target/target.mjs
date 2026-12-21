@@ -767,7 +767,8 @@ export class DC20Target {
     await this.actor.gmUpdate(updateData, {
       skipEventCall: options.skipEventCall,
       messageId: options.messageId, 
-      hpChangeSource: damage.source
+      hpChangeSource: damage.source,
+      hpChangeType: damage.type
     });
   }
 
@@ -819,6 +820,7 @@ export class DC20Target {
       skipEventCall: options.skipEventCall,
       messageId: options.messageId, 
       hpChangeSource: source,
+      hpChangeType: health.type,
       overheal: overheal 
     });
   }
@@ -845,6 +847,7 @@ export class DC20Target {
     await this.actor.gmUpdate(updateData, {
       skipEventCall: options.skipEventCall,
       messageId: options.messageId, 
+      hpChangeType: health.type,
       hpChangeSource: source
     });
   }

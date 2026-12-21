@@ -141,6 +141,7 @@ function _prepareQuickDetail(context, item) {
       case "class": label = "Class Feature/Talent"; break;
       case "subclass": label = "Subclass Feature/Talent"; break;
       case "talent": label = "General Talent"; break;
+      case "epic": label = "Epic Boon"; break;
       case "ancestry": label = "Ancestry Trait"; break;
       case "inner": label = "Feature Source"; break;
       case "background": label = "Background"; break;

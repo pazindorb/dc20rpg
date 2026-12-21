@@ -48,6 +48,7 @@ class DC20UsableItemData extends DC20BaseItemData {
       help: new f.SchemaField({
         duration: new f.StringField({required: true, initial: "round"}),
         diceValue: new f.NumberField({ required: true, nullable: true, integer: true, initial: null }),
+        check: new f.StringField({required: true, initial: ""}),
       }),
       move: new f.SchemaField({
         movePoints: new f.NumberField({ required: true, nullable: true, integer: true, initial: null }),

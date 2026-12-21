@@ -216,7 +216,7 @@ export class DC20ChatMessage extends ChatMessage {
     Object.values(this.targets).forEach(target => this.#addDataToTarget(target));
   }
 
-  #refreshTargets() {
+  refreshTargets() {
     this.#collectTargets();
     ui.chat.updateMessage(this);
   }
@@ -501,7 +501,7 @@ export class DC20ChatMessage extends ChatMessage {
       if (targeted.length > 0) this.targetTab = "target";
       if (targeted.length === 0) this.targetTab = fallback;
 
-      this.#refreshTargets();
+      this.refreshTargets();
     }
   }
 
@@ -544,7 +544,7 @@ export class DC20ChatMessage extends ChatMessage {
 
     // Targets
     html.find('.tab-selection').click(ev => this.#onTargetSelectionSwap(datasetOf(ev).tab));
-    html.find('.refresh-targets').click(() => {this.#refreshTargets(); this.targetsConfirmed = false;});
+    html.find('.refresh-targets').click(() => {this.refreshTargets(); this.targetsConfirmed = false;});
     html.find('.remove-target').click(ev => this.#onRemoveTarget(datasetOf(ev).targetHash));
     html.find('.wrap-target').click(ev => this.#onWrapTarget(datasetOf(ev).targetHash));
     
@@ -761,7 +761,7 @@ export class DC20ChatMessage extends ChatMessage {
   #onTargetSelectionSwap(selectedTab) {
     if (this.targetTab === selectedTab) return;
     this.targetTab = selectedTab;
-    this.#refreshTargets();
+    this.refreshTargets();
   }
 
   #onRemoveTarget(targetHash) {
@@ -770,7 +770,7 @@ export class DC20ChatMessage extends ChatMessage {
     const index = targeted.indexOf(tokenId);
     if (index > -1) targeted.splice(index, 1);
     this.update({["system.targeted"]: targeted});
-    this.#refreshTargets();
+    this.refreshTargets();
   }
 
   #onWrapTarget(targetHash) {
@@ -1023,22 +1023,6 @@ export class DC20ChatMessage extends ChatMessage {
 
     const droppedData  = event.dataTransfer.getData('text/plain');
     if (!droppedData) return;
-    
-    const helpDice = JSON.parse(droppedData);
-    if (helpDice.type !== "help") return;
-
-    await this.#addHelpDiceToRoll(helpDice);
-  }
-
-  async #addHelpDiceToRoll(helpDice) {
-    const actorId = helpDice.actorId;
-    const tokenId = helpDice.tokenId;
-    const helpDiceOwner = getActorFromIds(actorId, tokenId);
-    if (!helpDiceOwner) return;
-
-    const messageTitle = helpDice.customTitle || game.i18n.localize("dc20rpg.sheet.help.help");
-    const success = await this.modifyCoreRoll(helpDice.formula, messageTitle);
-    if (success) await helpDiceOwner.help.clear(helpDice.key);
   }
 
   //==============================

@@ -139,6 +139,12 @@
         <input type="text" name="system.help.diceValue" value="{{system.help.diceValue}}" data-dtype="Number" placeholder="-">
         <p class="hint">{{localize "dc20rpg.item.sheet.help.diceValueHint"}}</p>
       </div>
+      <div class="form-group">
+        <label>{{localize "dc20rpg.item.sheet.help.check"}}</label>
+        <select name="system.help.check">
+          {{selectOptions @root.config.ROLL_KEYS.allChecks selected=system.help.check blank=""}}
+        </select>
+      </div>
     </div>
     {{/unless}}
   {{/ifCond}}

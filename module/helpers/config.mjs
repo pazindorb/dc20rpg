@@ -706,6 +706,7 @@ DC20RPG.DROPDOWN_DATA.featuresTypes = {
 
 DC20RPG.DROPDOWN_DATA.advancementItemTypes = {
   talent: "Talent",
+  epic: "Epic Boon",
   ancestry: "Ancestry",
   ...DC20RPG.DROPDOWN_DATA.knownTypes
 }
@@ -730,9 +731,10 @@ DC20RPG.DROPDOWN_DATA.featureSourceTypes = {
   class: "Class Feature/Talent",
   subclass: "Subclass Feature/Talent",
   talent: "General Talent",
+  epic: "Epic Boon",
   ancestry: "Ancestry Trait",
   inner: "Internal Feature",
-  background: "Background Talent",
+  background: "Background Trait",
   monster: "Monster Feature/Trait",
   other: "Other"
 }
@@ -742,7 +744,8 @@ DC20RPG.DROPDOWN_DATA.featureCategories = {
   expert: "Expert Feature",
   master: "Master Feature",
   flavor: "Flavor Feature",
-  talent: "Talent"
+  talent: "Talent",
+  epic: "Epic Boon"
 }
 
 DC20RPG.DROPDOWN_DATA.conditions = {

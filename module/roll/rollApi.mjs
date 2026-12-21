@@ -168,7 +168,7 @@ export class DC20Roll {
     }
     if (actionType === "help") {
       const help = item.system.help || {};
-      await actor.help.grantDice({duration: help.duration, dice: help.diceValue});
+      await actor.help.grantDice({duration: help.duration, dice: help.diceValue, check: help.check});
     }
     if (actionType === "move") {
       const move = item.system.move || {};
@@ -245,6 +245,7 @@ export class DC20Roll {
         against: sheetRollData.against,
         name: rollTitle,
         rollLevel: rollMenu.rollLevel,
+        sheetRollData: sheetRollData,
       };
       DC20ChatMessage.rollMessage({core: roll, formula: []}, messageDetails, actor, options);
     }

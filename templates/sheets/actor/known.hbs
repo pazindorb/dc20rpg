@@ -135,6 +135,13 @@
 
                 <div class="action-button-separator" style="flex: 1;"></div>
 
+                {{!-- Count to limits --}}
+                {{#if item.system.knownLimit}}
+                <a class="fa-solid fa-book-sparkles" data-cType="activable" data-path="system.knownLimit" data-item-id="{{id}}" data-tooltip="{{localize "dc20rpg.sheet.itemTable.knownLimit"}}"></a>
+                {{else}}
+                <a class="fa-regular fa-book-sparkles" data-cType="activable" data-path="system.knownLimit" data-item-id="{{id}}" data-tooltip="{{localize "dc20rpg.sheet.itemTable.noKnownLimit"}}"></a>
+                {{/if}}
+
                 {{!-- Manual Recharge --}}
                 {{#ifCond item.system.costs.charges.max '!==' null}}
                 <div class="charges-wrapper" data-tooltip="{{localize 'dc20rpg.sheet.itemTable.charges'}}">

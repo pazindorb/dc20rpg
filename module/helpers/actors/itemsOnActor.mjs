@@ -343,7 +343,7 @@ export async function rerunAdvancement(actor, classId) {
 }
 
 export async function clearOverridenScalingValue(item, index) {
-  const hasPath = [false, true, false, true, false, true, false, true, false, false];
+  const hasPath = [false, true, false, true, false, true, false, true, false, false, true, true, true, true, true, true, true, true, true, true];
   if (!hasPath[index]) return;
 
   const maneuversKnown = item.system.scaling.maneuversKnown.values;

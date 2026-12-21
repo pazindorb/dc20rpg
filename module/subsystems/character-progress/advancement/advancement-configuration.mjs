@@ -178,12 +178,24 @@ export function blueprintAdvancements(item) {
 function _classBlueprint(item) {
   const advancements = {};
   advancements[generateKey()] = _baseAdvancement("Class Features", 1, false, false);
-  advancements[generateKey()] = _baseAdvancement("Class Feature, Talent, Path Progression", 2, true, true);
+  advancements[generateKey()] = _baseAdvancement("Talent, Path Progression", 2, true, true);
   advancements[generateKey()] = _baseAdvancement("Talent, Path Progression", 4, true, true);
   advancements[generateKey()] = _baseAdvancement("Class Expert Feature", 5, false, false);
   advancements[generateKey()] = _baseAdvancement("Talent, Path Progression", 6, true, true);
   advancements[generateKey()] = _baseAdvancement("Talent, Path Progression", 8, true, true);
-  advancements[generateKey()] = _baseAdvancement("Class Capstone Feature", 9, false, false);
+  advancements[generateKey()] = _baseAdvancement("Class Master Feature", 9, false, false);
+
+  // Prestige Table
+  advancements[generateKey()] = _baseAdvancement("Prestige Path", 11, true, true);
+  advancements[generateKey()] = _baseAdvancement("Prestige Path", 12, true, true);
+  advancements[generateKey()] = _baseAdvancement("Prestige Path", 13, true, true);
+  advancements[generateKey()] = _baseAdvancement("Prestige Path", 14, true, true);
+  advancements[generateKey()] = _baseAdvancement("Epic Boon", 15, true, false, true);
+  advancements[generateKey()] = _baseAdvancement("Prestige Path", 16, true, true);
+  advancements[generateKey()] = _baseAdvancement("Prestige Path", 17, true, true);
+  advancements[generateKey()] = _baseAdvancement("Prestige Path", 18, true, true);
+  advancements[generateKey()] = _baseAdvancement("Prestige Path", 19, true, true);
+  advancements[generateKey()] = _baseAdvancement("Epic Boon", 20, true, false, true);
   item.update({["system.advancements"]: advancements});
 }
 
@@ -191,7 +203,7 @@ function _subclassBlueprint(item) {
   const advancements = {};
   advancements[generateKey()] = _baseAdvancement("Subclass Feature", 3, false, false);
   advancements[generateKey()] = _baseAdvancement("Subclass Expert Feature", 7, false, false);
-  advancements[generateKey()] = _baseAdvancement("Subclass Capstone Feature", 10, false, false);
+  advancements[generateKey()] = _baseAdvancement("Subclass Master Feature", 10, false, false);
   item.update({["system.advancements"]: advancements});
 }
 
@@ -214,7 +226,7 @@ function _backgroundBlueprint(item) {
   // Nothing to see here yet
 }
 
-function _baseAdvancement(name, level, pathProgress, talent) {
+function _baseAdvancement(name, level, pathProgress, talent, epicBoon) {
   const advancement = createNewAdvancement();
 
   advancement.name = name;
@@ -226,6 +238,13 @@ function _baseAdvancement(name, level, pathProgress, talent) {
     advancement.addItemsOptions.itemType = "talent";
     advancement.addItemsOptions.helpText = "Add new Talent";
     advancement.talent = true;
+  }
+  if (epicBoon) {
+    advancement.allowToAddItems = true;
+    advancement.addItemsOptions.itemLimit = 1;
+    advancement.addItemsOptions.itemType = "epic";
+    advancement.addItemsOptions.helpText = "Add Epic Boon";
+    advancement.talent = false;
   }
   return advancement;
 }

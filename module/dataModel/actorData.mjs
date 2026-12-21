@@ -187,6 +187,7 @@ export class DC20CharacterData extends DC20BaseActorData {
       sheetData: new SheetDataFields("character"),
       attributes: new AttributeFields(-2),
       attributePoints: new PointFields(12),
+      attributeLimitBonus: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
       savePoints: new f.SchemaField({
         max: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
         maxFormula: new f.StringField({required: true, initial: "2 + @chaValue"}),

@@ -22,6 +22,9 @@ export function enrichWithHelpers(actor) {
   if (actor.system.equipmentSlots) {
     _enrichEquipmentSlots(actor);
   }
+  if (actor.class) {
+    _enrichClassObject(actor);
+  }
   _enrichEnhancementsObject(actor);
   _enrichSpecialActions(actor);
   _enrichRefreshResourcesAndItems(actor);
@@ -220,8 +223,9 @@ function _enrichAttributesObject(actor) {
 }
 
 async function _increaseAttribute(key, actor) {
+  const maxBonus = actor.system.attributeLimitBonus || 0;
   const level = actor.system.details.level;
-  const upperLimit = 3 + Math.floor(level/5);
+  const upperLimit = 3 + Math.floor(level/5) + maxBonus;
   const value = actor.system.attributes[key].current;
   const newValue = Math.min(upperLimit, value + 1);
 	await actor.update({[`system.attributes.${key}.current`]: newValue});
@@ -737,6 +741,10 @@ async function _moveAction(actor, options={}) {
     movePoints = actor.system.movement[moveKey].current;
   }
 
+  if (options.half) {
+    movePoints = Math.ceil(movePoints/2);
+  }
+
   const bonusMovePoints = options.bonusMove || 0;
   const currentMovePoints = actor.system.movePoints || 0;
   const newMovePoints = currentMovePoints + movePoints + bonusMovePoints;
@@ -849,6 +857,7 @@ async function _createKeyword(data, item, actor) {
 }
 
 async function _updateKeyword(keyword, value, forceUpdate, actor) {
+  let oldValue = keyword.value;
   if (value == null) {
     if (forceUpdate || keyword.value == null) {
       let options = null;
@@ -864,7 +873,7 @@ async function _updateKeyword(keyword, value, forceUpdate, actor) {
 
   for (const itemId of Object.keys(keyword.updateItems)) {
     const item = actor.items.get(itemId);
-    if (item) await item.callMacro("onKeywordUpdate", {keyword: keyword, newValue: value})
+    if (item) await item.callMacro("onKeywordUpdate", {keyword: keyword, newValue: value, oldValue: oldValue})
   }
   await actor.update({[`system.keywords.${keyword.key}.value`]: value});
 }
@@ -951,6 +960,26 @@ async function _addReactionPoints(actor) {
   await DC20RpgItem.gmCreate(reactionPoints.toObject(), {parent: actor});
 }
 
+function _enrichClassObject(actor) {
+  actor.class.addSpellSource = async (source) => await _addToSpellList(actor.class, "spellSource", source);
+  actor.class.removeSpellSource = async (source) => await _removeFromSpellList(actor.class, "spellSource", source);
+  actor.class.addSpellSchool = async (school) => await _addToSpellList(actor.class, "spellSchool", school);
+  actor.class.removeSpellSchool = async (school) => await _removeFromSpellList(actor.class, "spellSchool", school); 
+  actor.class.addSpellTag = async (tag) => await _addToSpellList(actor.class, "spellTags", tag);
+  actor.class.removeSpellTag = async (tag) => await _removeFromSpellList(actor.class, "spellTags", tag);
+  actor.class.addClassSpellList = async (classKey) => {};
+}
+
+async function _addToSpellList(clazz, type, key) {
+  const value = type === "spellTags" ? CONFIG.DC20RPG.DROPDOWN_DATA.spellTags[key] : true;
+  await clazz.update({[`system.filters.${type}.${key}`]: value});
+}
+
+async function _removeFromSpellList(clazz, type, key) {
+  const value = type === "spellTags" ? new foundry.data.operators.ForcedDeletion() : false;
+  await clazz.update({[`system.filters.${type}.${key}`]: value});
+}
+
 //==================================//==================================
 //                           SPECIAL ACTIONS                           =
 //==================================//==================================
@@ -970,14 +999,17 @@ function _enrichSpecialActions(actor) {
 //==================================
 async function _grantDice(actor, helpData={}, targets) {
   if (!_hasTargets(targets)) targets = [...game.user.targets];
-  if (!_hasTargets(targets)) targets = await PDE.TokenSelector.open();
+  if (!_hasTargets(targets)) targets = await PDE.TokenSelector.open([], {customMessage: 'Select your help Target'});
   if (!_hasTargets(targets)) {
     ui.notifications.warn("You need to choose the target that you want to help.")
     return;
   }
 
-  const options = _addSaves({...CONFIG.DC20RPG.ROLL_KEYS.allChecks});
-  const selected = await SimplePopup.select("Select Check you want to help with", options);
+  let selected = helpData.check;
+  if (!selected) {
+    const options = _addSaves({...CONFIG.DC20RPG.ROLL_KEYS.allChecks});
+    selected = await SimplePopup.select("Select Check you want to help with", options);
+  }
   if (!selected) return;
 
   const [check, save] = selected.split("#");
@@ -1138,8 +1170,10 @@ async function _refreshResources(refreshType, actor, restHistory) {
     }
   }
 
-  const stamina = actor.resources.stamina;
-  if (stamina?.max > 0) stamina.regain("half");
+  if (refreshType === "roundEnd") {
+    const stamina = actor.resources.stamina;
+    if (stamina?.max > 0) stamina.regain("half");
+  }
 }
 
 async function _refreshItem(refreshType, item) {

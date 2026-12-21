@@ -352,6 +352,7 @@ export function getEffectModifiableKeys() {
     "system.expertise.levelIncrease": "Expertise (Mastery Level)",
 
     // Skill Points bonus
+    "system.attributeLimitBonus": "Attribute Limit Bonus",
     "system.attributePoints.bonus": "Attribute Points",
     "system.savePoints.bonus": "Save Points",
     "system.skillPoints.skill.bonus": "Skill Points",
@@ -366,17 +367,17 @@ export function getEffectModifiableKeys() {
     ..._combatTraining(),
 
     // Global Modifiers
-    "system.globalModifier.ignore.difficultTerrain": "Ignore Difficult Terrain",
     "system.globalModifier.ignore.flanking": "Flanking: You cannot be flanked",
     "system.globalModifier.prevent.flanking": "Flanking: You cannot flank others",
+    "system.globalModifier.ignore.difficultTerrain": "Ignore Difficult Terrain",
     "system.globalModifier.martial.ignore.closeQuarters": "Ignore Close Quarters (Martial Attack)",
     "system.globalModifier.spell.ignore.closeQuarters": "Ignore Close Quarters (Spell Attack)",
     "system.globalModifier.martial.ignore.longRange": "Ignore Long Range Disadvantage (Martial Attack)",
     "system.globalModifier.spell.ignore.longRange": "Ignore Long Range Disadvantage (Spell Attack)",
     "system.globalModifier.provide.halfCover": "Provide Half Cover",
     "system.globalModifier.provide.tqCover": "Provide 3/4 Cover",
-    "system.globalModifier.allow.overheal": "Convert overheal you done to Temp HP",
-    "system.globalModifier.allow.freeSustain": "Allow for Free Sustain",
+    "system.globalModifier.allow.overheal": "Overheal: Convert overheal you do to Temp HP",
+    "system.globalModifier.allow.freeSustain": "Sustain: Allow for Free Sustain",
     "system.globalModifier.prevent.goUnderAP": "Prevent from going under X AP",
     "system.globalModifier.prevent.hpRegeneration": "Prevent any HP regeneration", 
     "system.globalModifier.prevent.criticalHit": "Prevent Critical Hit benefits against you", 

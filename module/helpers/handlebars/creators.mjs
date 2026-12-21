@@ -401,30 +401,6 @@ export function registerHandlebarsCreators() {
     return component;
   });
 
-  Handlebars.registerHelper('should-expand', (item, navTab) => {
-    if (!["favorites", "main", "basic"].includes(navTab)) return 'expandable';
-
-    let counter = 0;
-    if (item.system.actionType === "dynamic") counter = 2;
-    else counter = 1;
-
-    const formulas = item.formulas;
-    if (formulas) {
-      let dmg = 0;
-      let heal = 0;
-      let other = 0;
-      Object.values(formulas).forEach(formula => {
-        switch(formula.category) {
-          case "damage": dmg = 1; break;
-          case "healing": heal = 1; break;
-          case "other": other = 1; break;
-        }
-      });
-      counter += (dmg + heal + other);
-    }
-    return counter > 2 ? 'expandable' : "";
-  });
-
   Handlebars.registerHelper('action-type', (item) => {
     if (item.unidefined) return '';
 
@@ -621,10 +597,11 @@ function _formulas(formulas, allFormulasSize, icon, types) {
 
   let content = "";
   for (const formula of formulas) {
-    const char = formula.precalculated != null ? formula.precalculated : formula.formula;
+    const value = formula.precalculated != null ? formula.precalculated : formula.formula;
     let label = formula.label;
     if (!label && types) label = getLabelFromKey(formula.type, types);
-    const desc = `${char} ${label}`;
+    const desc = `${value} ${label}`;
+    const char = value.length > 2 ? "?" : value;
     content += _descriptionCharIcon(`<p>${desc}</p>`, _formulaIcon(formula.type), char, {iconStyle: `style="color:${_formulaColor(formula.type)}; background-color: ${_formulaColor(formula.type)}"`});
   }
   return content;
@@ -707,7 +684,7 @@ function _scalingValuePrinter(system, paths, labels, secondPage=false) {
     let row = `<td>${i+1}</td>`;
     paths.forEach(path => {
       const values = getValueFromPath(system, path);
-      row += `<td data-tooltip="Level: ${i+1}"><input value=${values[i]} name="system.${path}.${i}"/></td>`
+      row += `<td data-tooltip="Level: ${i+1}"><input value=${values[i]} name="system.${path}.${i}" data-dtype="Number"/></td>`
     });
 
     // workaround for validation errors

@@ -341,12 +341,9 @@ export class RollDialog extends DC20Dialog {
   #canDualWield(item) {
     let weapon = item.type === "weapon" ? item : null;
     if (item.system?.usesWeapon?.weaponId) {
-      weapon = item.get(item.system.usesWeapon.weaponId);
+      weapon = item.actor.items.get(item.system.usesWeapon.weaponId);
     }
-    if (!weapon) return false;
-
-    const isHeavy = weapon.system?.properties?.twoHanded?.active;
-    return !isHeavy;
+    return !!weapon;
   }
 
   _prepareEnhancements(enhancements, item) {

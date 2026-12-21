@@ -10,6 +10,7 @@ export function prepareRollData(actor, data) {
 	_allSkills(data, actor);
 	_defences(data, actor);
 	_monsterData(data, actor);
+	data.flags = {...actor.flags.dc20rpg};
 	return data;
 }
 
