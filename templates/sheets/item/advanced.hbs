@@ -58,6 +58,10 @@
       <a class="fa-lg {{#if system.hasAdvancement}}fa-solid fa-square-check{{else}}fa-regular fa-square{{/if}}" data-cType="activable" data-path="system.hasAdvancement" data-tooltip="{{localize "dc20rpg.item.sheet.advancement.hasAdvancement"}}"></a>
     </div>
   </div>
+  <div class="sub-header margin-top-10" style="border-radius: 5px;">
+    <label style="margin-right:10px; text-wrap: nowrap;">{{localize "dc20rpg.dialog.advancement.hint"}}</label>
+    <input style="font-family: 'Signika'; font-size: 14px;" type="text" name="system.tip" value="{{system.tip}}">
+  </div>
   {{/ifCond}}
 
   {{!-- Keyword --}}

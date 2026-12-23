@@ -171,11 +171,11 @@ export class DC20RpgItem extends Item {
   async _onCreate(data, options, userId) {
     const onCreateReturn = super._onCreate(data, options, userId);
     if (userId === game.user.id && this.actor) {
-      await runTemporaryItemMacro(this, "onCreate", this.actor);
+      if (!options.skipMacro) await runTemporaryItemMacro(this, "onCreate", this.actor);
       await addItemToActorInterceptor(this, this.actor);
 
       // Handle adding keywords
-      if (this.system.keyword?.key && !options.fromAdvancement) {
+      if (this.system.keyword?.key && !options.fromAdvancement && !!options.skipMacro) {
         await this.actor.keywords.add(this.system.keyword, this);
       }
     }
@@ -197,12 +197,12 @@ export class DC20RpgItem extends Item {
       }
     }
     if (this.actor) {
-      await runTemporaryItemMacro(this, "preDelete", this.actor);
+      if (!options.skipMacro) await runTemporaryItemMacro(this, "preDelete", this.actor);
       await removeItemFromActorInterceptor(this, this.actor);
 
       // Handle removing keywords
-      if (this.system.keyword?.key) {
-        const keyword = this.actor.keywords.get(this.system.keyword.key);
+      if (this.system.keyword?.key && !options.skipMacro) {
+        const keyword = this.actor.keywords.get(this.system.keyword?.key);
         if (keyword) await keyword.removeItem(this.id);
       }
     }

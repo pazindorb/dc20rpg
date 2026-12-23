@@ -464,7 +464,9 @@ export async function deactivateTrait(traitKey, actor) {
 
 async function _handleItemsFromTraits(trait, actor) {
   if (trait.active > trait.itemIds.length) {
-    const createdItem = await DC20RpgItem.create(trait.itemData, {parent: actor});
+    const itemData = trait.itemData;
+    itemData.system.tableName = "traits";
+    const createdItem = await DC20RpgItem.create(itemData, {parent: actor});
     trait.itemIds.push(createdItem.id);
   }
 

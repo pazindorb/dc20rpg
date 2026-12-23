@@ -769,7 +769,7 @@ export class DC20RpgActorSheet extends foundry.applications.api.HandlebarsApplic
                   .sort((a, b) => a[1].order - b[1].order)
                   .map(([a, b]) => b.order)
     const last = order[order.length - 1];
-    const key = foundry.utils.randomID();
+    let key = foundry.utils.randomID();
     const newTable = {name: "New Table", custom: true, order: last + 1}
     this.actor.update({[`system.sheetData.header.order.${tab}.${key}`] : newTable});
   }
@@ -1130,13 +1130,10 @@ export class DC20RpgActorSheet extends foundry.applications.api.HandlebarsApplic
     }
 
     // Create companion trait instead of an item
-    if (this.actor.type === "companion") {
-      const selected = await SimplePopup.open("confirm", {confirmLabel: "Companion Trait", denyLabel: "Standard Item", message: "Do you want to add this item as Companion Trait or Standard Item?"});
-      if (selected) {
-        const itemData = item.toObject();
-        createTrait(itemData, this.actor);
-        return;
-      }
+    if (this.actor.type === "companion" && this.tabGroups.sheet === "traits") {
+      const itemData = item.toObject();
+      createTrait(itemData, this.actor);
+      return;
     }
 
     // Equipment Slots

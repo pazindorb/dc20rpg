@@ -255,7 +255,7 @@ export function registerHandlebarsCreators() {
   Handlebars.registerHelper('scaling-value-printer', (system, paths, labels, secondPage) => _scalingValuePrinter(system, paths, labels, secondPage));
 
   Handlebars.registerHelper('keyword-button', (item) => {
-    const keyword = item.system.keyword.key
+    const keyword = item.system.keyword?.key
     if (keyword && item.actor.keywords.has(keyword) && item.actor.keywords.get(keyword).updateItems[item.id]) {
       return `<a class="fas fa-at" data-tooltip="${item.system.keyword.message}" data-action="triggerKeyword" data-keyword="${keyword}"></a>`;
     }

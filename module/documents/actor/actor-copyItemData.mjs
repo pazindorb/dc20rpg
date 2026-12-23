@@ -323,7 +323,8 @@ function _coreAttributes(actor) {
 
 		// Save Modifier
 		if (companionShare(actor, `saves.${key}`)) {
-			attribute.saveMastery = actor.companionOwner.system.attributes[key].saveMastery
+			attribute.saveMastery = actor.companionOwner.system.attributes[key].saveMastery;
+			attribute.bonuses.points = actor.companionOwner.system.attributes[key].bonuses.points;
 		}
 		let save = attribute.value + attribute.bonuses.save + attribute.bonuses.points - exhaustion;
 		if (attribute.saveMastery) save += details.combatMastery;

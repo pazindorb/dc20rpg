@@ -101,7 +101,7 @@ async function _regainResource(amount, resource, actor) {
   amount = parseInt(amount);
   if (amount <= 0) return;
 
-  if (!resource.isCustom) actor = actor.companionShareFor(resource.key); // Key or full key? not important for now as we can only share health
+  if (!["health", "ap"].includes(resource.key)) actor = actor.companionShareFor("resources");
   
   const valuePath = resource.key === "health" ? "current" : "value"; // For health we need to regain current hp as value is combination of both current + temporary
   const current = resource[valuePath];
@@ -124,7 +124,7 @@ async function _spendResource(amount, resource, actor, allowNegatives=false) {
   if (amount === 0) return;
 
   if (_skipApOutsideOfCombat(resource.key, actor)) return;
-  if (!resource.isCustom) actor = actor.companionShareFor(resource.key);
+  if (!["health", "ap"].includes(resource.key)) actor = actor.companionShareFor("resources");
   
   const current = resource.value;
   let newAmount = current - amount;
@@ -137,7 +137,7 @@ function _canSpendResource(amount, resource, actor) {
   amount = parseInt(amount);
   if (amount <= 0) return true;
 
-  if (!resource.isCustom) actor = actor.companionShareFor(resource.key);
+  if (!["health", "ap"].includes(resource.key)) actor = actor.companionShareFor("resources");
 
   const current = resource.value;
   const newAmount = current - amount;

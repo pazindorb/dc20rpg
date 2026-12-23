@@ -19,6 +19,7 @@ export function makeCalculations(actor) {
 	}
 	if (actor.type === "companion") {
 		_actionPoints(actor);
+		_sharedResources(actor);
 	}
 	if (actor.type === "npc") {
 		_currentTraitValue(actor);
@@ -137,6 +138,17 @@ function _specialRollTypes(actor) {
 function _actionPoints(actor) {
 	if (companionShare(actor, "ap")) {
 		actor.system.resources.ap = actor.companionOwner.system.resources.ap;
+	}
+}
+
+function _sharedResources(actor) {
+	if (companionShare(actor, "resources")) {
+		const resources = {
+			...actor.companionOwner.system.resources,
+			ap: actor.system.resources.ap,
+			health: actor.system.resources.health,
+		}
+		actor.system.resources = resources;
 	}
 }
 
@@ -316,6 +328,7 @@ function _jump(actor) {
 	let value = actor.system.attributes[jump.key]?.value;
 	if (jump.key === "prime") value = actor.system.details.prime;
 	if (jump.key === "flat") value = jump.value;
+	if (companionShare(actor, "speed")) value = actor.companionOwner.system.jump.current;
 	if (value <= 0) value = 1;
 	jump.current = (value + jump.bonus) * jump.multiplier;
 }

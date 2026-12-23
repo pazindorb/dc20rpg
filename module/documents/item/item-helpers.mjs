@@ -1374,6 +1374,9 @@ function _enrichDurationObject(item) {
   item.sustainable = duration.type === "sustain";
 }
 
+//==================================//==================================
+//                             SPELL STORE                             =
+//==================================//==================================
 function _enrichSpellstoreObject(item) {
   const spellstore = {};
   
