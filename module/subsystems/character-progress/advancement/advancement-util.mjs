@@ -7,14 +7,17 @@ import { DC20RpgItem } from "../../../documents/item.mjs";
 import { clearOverridenScalingValue } from "../../../helpers/actors/itemsOnActor.mjs";
 
 export function canApplyAdvancement(advancement) {
-  if (advancement.mustChoose && advancement.pointsLeft !== 0) {
-    ui.notifications.error(`Spend correct amount of Choice Points! Points Left: ${advancement.pointsLeft}`); 
+  if (!advancement.skipPointsLeftCheck && advancement.mustChoose && advancement.pointsLeft !== 0) {
+    ui.notifications.warn(" If you wish to bypass this requirement, press 'Apply Advancement' again."); 
+    ui.notifications.error(`Spend correct amount of Choice Points! Points Left: ${advancement.pointsLeft}`);
+    advancement.skipPointsLeftCheck = true;
     return false;
   }
   if (advancement.progressPath && !advancement.mastery) {
     ui.notifications.error("Choose Spellcaster or Martial Path Progression!");
     return false;
   }
+  advancement.skipPointsLeftCheck = false;
   return true;
 }
 

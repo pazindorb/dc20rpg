@@ -559,13 +559,16 @@ async function _equipSlot(item, slot, actor) {
     if (!actor.resources.ap.checkAndSpend(1)) return;
   }
 
+  const fields = {on: true, off: false, equipping: true, stateChange: {prevent: false}};
+  await runTemporaryItemMacro(item, "onItemToggle", actor, fields);
+  if (fields.stateChange.prevent) return;
+
   const path = `system.equipmentSlots.${slot.category}.${slot.key}`;
   await actor.update({
     [`${path}.itemId`]: item.id,
     [`${path}.itemName`]: item.name,
     [`${path}.itemImg`]: item.img,
   });
-  await runTemporaryItemMacro(item, "onItemToggle", actor, {on: true, off: false, equipping: true});
   await item.update({
     ["system.statuses.equipped"]: true,
     ["system.statuses.slotLink.category"]: slot.category,
@@ -586,13 +589,17 @@ async function _unequipSlot(slot, actor) {
     await item.reloadable.unload();
   }
 
+
+  const fields = {on: false, off: true, equipping: true, stateChange: {prevent: false}};
+  await runTemporaryItemMacro(item, "onItemToggle", actor, fields);
+  if (fields.stateChange.prevent) return;
+
   const path = `system.equipmentSlots.${slot.category}.${slot.key}`;
   await actor.update({
     [`${path}.itemId`]: new foundry.data.operators.ForcedDeletion(),
     [`${path}.itemName`]: new foundry.data.operators.ForcedDeletion(),
     [`${path}.itemImg`]: new foundry.data.operators.ForcedDeletion(),
   });
-  await runTemporaryItemMacro(item, "onItemToggle", actor, {on: false, off: true, equipping: true});
   await item.update({
     ["system.statuses.equipped"]: false,
     ["system.statuses.slotLink.category"]: "",

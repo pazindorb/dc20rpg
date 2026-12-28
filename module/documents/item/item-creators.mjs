@@ -1,3 +1,4 @@
+import { evaluateDicelessFormula } from "../../helpers/rolls.mjs";
 import { generateKey } from "../../helpers/utils.mjs";
 
 export class Enhancement {
@@ -156,6 +157,11 @@ export class TargetModifier {
     await item.update({[`system.targetModifiers.${key}`]: {...targetModifier}});
     return key;
   }
+
+  static enhance(modifier, item) {
+    modifier.useFor = modifier.useFor.replaceAll("#THIS#", `_id=["${item.id}"]`);
+    modifier.bonus = injectFormula(modifier.bonus, item.getRollData());
+  }
 }
 
 export class ItemMacro {
@@ -229,4 +235,13 @@ export class AgainstStatus {
     await item.update({[`system.againstStatuses.${key}`]: {...againstStatus}});
     return key;
   }
+}
+
+function injectFormula(formula, rollData) {
+  if (typeof formula === "string" && formula.startsWith("<#") && formula.endsWith("#>")) {
+    const formulaString = formula.slice(2,-2); // We need to remove <# and #>
+    const calculated = evaluateDicelessFormula(formulaString, rollData)._total;
+    return `${calculated}`;
+  }
+  return formula;
 }

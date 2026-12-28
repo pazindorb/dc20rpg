@@ -736,7 +736,7 @@ function _formulaIcon(key) {
     case "radiant": return "fa-sun";
     case "psychic": return "fa-brain";
     case "umbral": return "fa-eye-evil";
-    case "piercing": return "fa-knife-kitchen";
+    case "piercing": return "fa-arrow-archery";
     case "slashing": return "fa-sickle";
     case "true": return "fa-atom-simple";
     case "heal": return "fa-heart-circle-plus";

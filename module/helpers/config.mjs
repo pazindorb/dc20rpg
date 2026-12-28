@@ -762,7 +762,6 @@ DC20RPG.DROPDOWN_DATA.conditions = {
   immobilized: "Immobilized",
   impaired: "Impaired",
   intimidated: "Intimidated",
-  poisoned: "Poisoned",
   restrained: "Restrained",
   slowed: "Slowed",
   stunned: "Stunned",
@@ -779,6 +778,7 @@ DC20RPG.DROPDOWN_DATA.allStatuses = {
   prone: "Prone",
   grappled: "Grappled",
   diseased: "Diseased",
+  poisoned: "Poisoned",
   ...DC20RPG.DROPDOWN_DATA.conditions
 }
 
@@ -999,6 +999,7 @@ DC20RPG.DROPDOWN_DATA.spellTags = {
   ...DC20RPG.DROPDOWN_DATA.damageTypes,
   ...DC20RPG.DROPDOWN_DATA.conditions,
   prone: "Prone",
+  poisoned: "Poisoned",
   ...DC20RPG.DROPDOWN_DATA.creatureTypes,
 }
 

@@ -8,7 +8,8 @@ export default class DamageReductionFields extends foundry.data.fields.SchemaFie
       resistance: new f.BooleanField({required: true, initial: false}),
       limited: new f.BooleanField({required: true, initial: false}),
       immune: new f.BooleanField({required: true, initial: false}),
-      category: new f.StringField({required: true, initial: category}) 
+      category: new f.StringField({required: true, initial: category}),
+      flat: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
     });
 
     fields = {

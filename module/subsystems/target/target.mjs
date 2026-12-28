@@ -29,6 +29,8 @@ export class DC20Target {
   other = [];
 
   static getActorFromTargetHash(targetHash) {
+    if (!targetHash) return null;
+
     const [actorId, tokenId] = targetHash.split("#");
     if (tokenId && tokenId != "null") {
       const token = canvas.tokens.documentCollection.get(tokenId);
@@ -36,6 +38,17 @@ export class DC20Target {
       return token.actor;
     }
     return game.actors.get(actorId);
+  }
+
+  static getTokenFromTargetHash(targetHash) {
+    if (!targetHash) return null;
+    
+    const [actorId, tokenId] = targetHash.split("#");
+    if (tokenId != "null") {
+      const token = canvas.tokens.documentCollection.get(tokenId);
+      return token;
+    }
+    return null;
   }
 
   static dummyTarget(dummyActorData) {
@@ -499,14 +512,22 @@ export class DC20Target {
     const ignoreResitance = ignore.resistance && ignore.resistance.has(type);
     const ignoreImmune = ignore.immune && ignore.immune.has(type);
     const modifications = dr.damageTypes[type];
+    const label = CONFIG.DC20RPG.DROPDOWN_DATA.damageResistances[type]
 
     // Immunity
     if (modifications.immune && !ignoreImmune) {
-      formula.source = "Immune";
+      formula.source = label + " Immune";
       formula.value = 0;
       formula.immune = true;
       return formula;
     }
+    // Flat Damage Modification
+    if (modifications.flat) {
+      const source = modifications.flat > 0 ? ` + Extra ${label} Damage (${modifications.flat})` : ` - ${label} Reduction (${Math.abs(modifications.flat)})`
+      formula.source += source;
+      formula.value += modifications.flat;
+    }
+
     // Resistance and Vulnerability - cancel each other
     if ((modifications.resistance && !ignoreResitance) && modifications.vulnerability) {
       return formula;
@@ -516,14 +537,14 @@ export class DC20Target {
       const newValue = Math.ceil(formula.value/2);
       if (newValue === formula.value) formula.value = formula.value - 1;
       else formula.value = newValue;
-      formula.source += ` - Resistance`;
+      formula.source += ` - ${label} Resistance`;
     } 
     // Vulnerability (adds minimum 1)
     if (modifications.vulnerability) {
       const newValue = Math.ceil(formula.value * 2);
       if (newValue === formula.value) formula.value = formula.value + 1;
       else formula.value = newValue;
-      formula.source += ` + Vulnerability`;
+      formula.source += ` + ${label} Vulnerability`;
     }
     return formula;
   }

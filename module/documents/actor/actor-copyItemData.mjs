@@ -1,5 +1,6 @@
 import { companionShare } from "../../helpers/actors/companion.mjs";
 import { toggleCheck } from "../../helpers/utils.mjs";
+import { TargetModifier } from "../item/item-creators.mjs";
 
 /**
  * Copies some data from actor's items to make it easier to access it later.
@@ -258,10 +259,11 @@ function _customResources(items, actor) {
 function _targetModifiers(items, actor) {
 	for (const item of items) {
 		if (item.type === "infusion") continue; // We want to skip target modifier from infusons
+
 		for (const original of Object.values(item.system.targetModifiers)) {
 			const tm = foundry.utils.deepClone(original);
 			if (toggleCheck(item, tm.linkWithToggle)) {
-				tm.useFor = tm.useFor.replaceAll("#THIS#", `_id=["${item.id}"]`)
+				TargetModifier.enhance(tm, item);
 				actor.system.targetModifiers.push(tm);
 			}
 		}

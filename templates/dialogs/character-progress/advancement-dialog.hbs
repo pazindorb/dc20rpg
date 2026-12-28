@@ -247,6 +247,7 @@
             {{/if}}
           </div>
           {{#each advancement.items as |item key|}}
+          {{#unless item.present}}
           <div class="item-row">
             <div class="column name item-tooltip" data-source="advancement" data-item-key="{{key}}">
               <i class="item-img"><img src="{{item.img}}"/></i>
@@ -268,6 +269,7 @@
               </div>
             {{/if}}
           </div>
+          {{/unless}}
           {{/each}}
 
           {{#if showItemSuggestions}}

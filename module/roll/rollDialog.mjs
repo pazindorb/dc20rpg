@@ -239,12 +239,12 @@ export class RollDialog extends DC20Dialog {
       context.usesWeapon = this.item.system.usesWeapon?.weaponAttack;
       context.multiCheck = this.item.system.check?.multiCheck?.active;
       context.usesAmmo = !!this.item.ammo;
-      context.multiFaceted = !!this.item.multiFaceted;
+      context.hasDifferentDamageTypes = !!this.item.multiFaceted?.hasDifferentDamageTypes;
       context.reloadable = !!this.item.reloadable;
 
       context.item = this.item;
       context.enhancements = this._prepareEnhancements(this.item.enhancements.all, this.item);
-      context.hasDetails = context.usesWeapon || context.multiCheck || context.usesAmmo || context.multiFaceted;
+      context.hasDetails = context.usesWeapon || context.multiCheck || context.usesAmmo || context.hasDifferentDamageTypes;
       context.hasAreas = this.hasAreas;
       context.canDualWield = this.#canDualWield(this.item);
 

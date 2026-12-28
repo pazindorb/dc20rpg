@@ -569,7 +569,8 @@ function _enhanceMultiFaceted(item) {
 
   if (!property.labelKey) property.labelKey = property.weaponStyle[property.selected];
   item.multiFaceted = {
-    swap: () => _swapMultiFaceted(item)
+    swap: () => _swapMultiFaceted(item),
+    hasDifferentDamageTypes: _hasDifferentDamageTypes(item)
   }
 }
 
@@ -606,6 +607,17 @@ async function _swapMultiFaceted(item) {
     }
   }
   await item.update(updateData);
+}
+
+function _hasDifferentDamageTypes(item) {
+  const multiFaceted = item.system.properties.multiFaceted;
+  const first = multiFaceted.damageType.first;
+  const second = multiFaceted.damageType.second;
+  const third = multiFaceted.damageType.third;
+  
+  if (first && second && first !== second) return true;
+  if (first && third && first !== third) return true;
+  return false;
 }
 
 //==================================

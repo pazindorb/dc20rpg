@@ -215,6 +215,8 @@ export class ActorAdvancement extends Dialog {
       } 
       record.img = item.img;
       record.name = item.name;
+      record.unique = item.system?.requirements?.unique;
+      record.itemKey = item.itemKey;
       const TextEditor = foundry.applications.ux.TextEditor.implementation;
       record.description = await TextEditor.enrichHTML(item.system.description, {secrets:true, autoLink:true, lookupObject: item});
       if (record.removable) removableItemsAdded++;
@@ -222,16 +224,25 @@ export class ActorAdvancement extends Dialog {
 
     // Determine how many points left to spend
     if (advancement.mustChoose) {
-      const choosen = Object.fromEntries(Object.entries(advancement.items).filter(([key, item]) => item.selected));
+      const records = Object.values(advancement.items);
+      // Hide unique items that are already present on the actor
+      for (const record of records) {
+        if (!record.unique) record.present = false;
+        else {
+          if (record.itemKey) record.present = !!this.actor.getItemByKey(record.itemKey);
+          else record.present = false;
+        }
+      }
       
+      // Collect choice points spend on items
       let pointsSpend = 0; 
       let negativePoints = 0;
-      Object.values(choosen).forEach(item => {
+      for (const item of records.filter(item => item.selected)) {
         pointsSpend += item.pointValue;
         if (item.pointValue < 0) negativePoints += item.pointValue;
-      });
-      advancement.pointsLeft = advancement.pointAmount - pointsSpend;
+      }
 
+      advancement.pointsLeft = advancement.pointAmount - pointsSpend;
       if (advancement.parentItem.type === "ancestry" && negativePoints < -2) {
         advancement.negativePoints = negativePoints;
       }
@@ -383,7 +394,7 @@ export class ActorAdvancement extends Dialog {
   _classTalentFilter(item, advancement) {
     const featureType = this._featureType(item, "class"); // Should we allow subclass talents as well? Are subclass talents even a thing? Not sure
     const featureSource = this._featureSource(item, this.currentItem.system.itemKey);
-    return featureType && featureSource && this._minLevel(item, advancement.level) && this._notCurrentItem(item);
+    return featureType && featureSource && this._minLevel(item, advancement.level);
   }
 
   _multiclassFilter(item, advancement) {
@@ -392,7 +403,7 @@ export class ActorAdvancement extends Dialog {
     if (!featureType && level >= 6) featureType = this._featureType(item, "subclass");
     
     const featureSource = this._featureSource(item, this.suggestionFilters.talent.featureSource.value);
-    return featureType && featureSource && this._minLevel(item, level) && this._notCurrentItem(item);
+    return featureType && featureSource && this._minLevel(item, level);
   }
 
   _featureType(item, expected) {
@@ -457,16 +468,6 @@ export class ActorAdvancement extends Dialog {
     if (classFilters.spellSource.primal && item.system.spellSource.primal.active) return true;
 
     return false;
-  }
-
-  _notCurrentItem(item) {
-    const featureOrigin = item.system.featureOrigin;
-    if (!featureOrigin) return false;
-
-    const origin = featureOrigin.toLowerCase().trim();
-    const currentName = this.currentItem.name.toLowerCase().trim();
-    if (origin.includes(currentName)) return false;
-    return true;
   }
 
   _collectCompendiumFilters() {

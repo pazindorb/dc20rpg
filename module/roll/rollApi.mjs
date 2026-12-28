@@ -172,7 +172,7 @@ export class DC20Roll {
     }
     if (actionType === "move") {
       const move = item.system.move || {};
-      await actor.moveAction({movePoints: move.movePoints, moveType: move.moveType, bonusMove: move.bonusMove})
+      await actor.moveAction({movePoints: move.movePoints, moveType: move.moveType, bonusMove: move.bonusMove, half: move.half})
     }
 
     // 6. Post Item Roll

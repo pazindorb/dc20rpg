@@ -355,7 +355,9 @@ export class DC20RpgItem extends Item {
     if (options.forceOn) newState = true;
     else if (options.forceOff) newState = false;
 
-    await runTemporaryItemMacro(this, "onItemToggle", this.actor, {on: newState, off: !newState, equipping: false});
+    const fields = {on: newState, off: !newState, equipping: false, stateChange: {prevent: false}};
+    await runTemporaryItemMacro(this, "onItemToggle", this.actor, fields);
+    if (fields.stateChange.prevent) return;
     await this.gmUpdate({["system.toggle.toggledOn"]: newState});
 
     // Handle crating linked areas - przenieść to, chyba do tokena 
@@ -412,7 +414,9 @@ export class DC20RpgItem extends Item {
         await this.reloadable.unload();
       }
       // Update equipped stataus
-      await runTemporaryItemMacro(this, "onItemToggle", this.actor, {on: newState, off: !newState, equipping: true});
+      const fields = {on: newState, off: !newState, equipping: true, stateChange: {prevent: false}};
+      await runTemporaryItemMacro(this, "onItemToggle", this.actor, fields);
+      if (fields.stateChange.prevent) return;
       await this.update({["system.statuses.equipped"]: newState});
     }
   }

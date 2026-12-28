@@ -38,6 +38,10 @@ export function registerDC20Statues() {
     _tqCover(),
     _dead(),
 
+    _cursed(),
+    _diseased(),
+    _poisoned(),
+
     _bloodied(),
     _wellBloodied(),
     _deathsDoor(),
@@ -311,6 +315,51 @@ function _tqCover() {
     description: `
     <p>All Attacks and Spell Checks against you have a -5 penalty.</p>
     `
+  }
+}
+function _cursed() {
+  return {
+    id: "cursed",
+    name: "Cursed",
+    label: "Cursed",
+    stackable: false,
+    system: {
+      statusId: "cursed",
+      changes: []
+    },
+    statuses: [],
+    img: "systems/dc20rpg/images/statuses/cursed.svg",
+    description: "<p>You are Cursed.</p>",
+  }
+}
+function _diseased() {
+  return {
+    id: "diseased",
+    name: "Diseased",
+    label: "Diseased",
+    stackable: false,
+    system: {
+      statusId: "diseased",
+      changes: []
+    },
+    statuses: [],
+    img: "systems/dc20rpg/images/statuses/diseased.svg",
+    description: "<p>You are Diseased.</p>",
+  }
+}
+function _poisoned() {
+  return {
+    id: "poisoned",
+    name: "Poisoned",
+    label: "Poisoned",
+    stackable: false,
+    system: {
+      statusId: "poisoned",
+      changes: []
+    },
+    statuses: [],
+    img: "systems/dc20rpg/images/statuses/poisoned.svg",
+    description: "<p>You are Poisoned.</p>",
   }
 }
 

@@ -460,6 +460,7 @@ function _damageReduction() {
       reduction[`system.damageReduction.damageTypes.${key}.resistance`] = `${dmgLabel}: Resistance`
       reduction[`system.damageReduction.damageTypes.${key}.immune`] = `${dmgLabel}: Immune`
       reduction[`system.damageReduction.damageTypes.${key}.vulnerability`] = `${dmgLabel}: Vulnerability`
+      reduction[`system.damageReduction.damageTypes.${key}.flat`] = `${dmgLabel} Flat Damage Taken`
     } 
   });
   return reduction;

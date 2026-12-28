@@ -54,6 +54,7 @@ class DC20UsableItemData extends DC20BaseItemData {
         movePoints: new f.NumberField({ required: true, nullable: true, integer: true, initial: null }),
         moveType: new f.StringField({required: true, initial: ""}),
         bonusMove: new f.NumberField({ required: true, nullable: true, integer: true, initial: null }),
+        half: new f.BooleanField({required: true, initial: false}),
       }),
       toggle: new f.SchemaField({
         toggleable: new f.BooleanField({required: true, initial: false}),

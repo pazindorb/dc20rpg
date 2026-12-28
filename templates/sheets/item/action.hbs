@@ -164,6 +164,10 @@
         </select>
       </div>
       {{/unless}}
+      <div class="form-group">
+        <label>{{localize "dc20rpg.item.sheet.move.half"}}</label>
+        <input type="checkbox" name="system.move.half" {{checked system.move.half}}/>
+      </div>
       <div class="form-group short-form">
         <label>{{localize "dc20rpg.item.sheet.move.bonusMove"}}</label>
         <input type="text" name="system.move.bonusMove" value="{{system.move.bonusMove}}" data-dtype="Number" placeholder="-">
